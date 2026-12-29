@@ -13,8 +13,10 @@ button{font:inherit}
 .get-started span{display:grid;grid-template-columns:0fr;opacity:0;transition:grid-template-columns .25s,opacity .25s,margin .25s;margin-left:0}
 .get-started svg{width:0;height:10px;transition:width .25s;fill:currentColor}
 .get-started:hover{background:#333}
-.get-started:hover span{opacity:1;margin-left:12px}
-.get-started:hover svg{width:14px}
+.get-started.whatsapp-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#000;color:#fff;text-decoration:none;border-radius:40px;height:48px;margin-top:18px;font-size:15.5px;font-weight:500;padding:0 24px;transition:background .2s}
+.get-started.whatsapp-cta:hover{background:#27272a}
+.get-started.whatsapp-cta .wa-icon{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+.get-started.whatsapp-cta span{display:inline;opacity:1;margin:0}
 .solutions-list{margin-top:7.291667vw}
 .solution{display:grid;grid-template-columns:31.4vw 1fr;column-gap:7.03125vw;position:relative}
 .solution-content{grid-column:2;border-top:1px solid #c9c9c9}

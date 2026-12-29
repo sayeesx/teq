@@ -16,8 +16,10 @@ p{margin:0;font-size:16px;line-height:20.8px;font-weight:400}
 .get-started{position:relative;display:flex;align-items:center;justify-content:center;width:154px;height:48px;border-radius:28px;background:#000;color:#fff;text-decoration:none;margin-top:18px;font-size:16px;line-height:24px}
 .get-started span{transition:transform .2s ease}
 .get-started svg{position:absolute;right:16px;fill:currentColor;opacity:0;transform:translateX(-5px);transition:opacity .2s ease,transform .2s ease}
-.get-started:hover span,.get-started:focus-visible span{transform:translateX(-8px)}
-.get-started:hover svg,.get-started:focus-visible svg{opacity:1;transform:translateX(0)}
+.get-started.whatsapp-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:auto;min-width:0;padding:0 24px;height:48px;border-radius:28px;background:#000;color:#fff;text-decoration:none;margin-top:18px;font-size:15.5px;font-weight:500;line-height:1;transition:background .2s ease}
+.get-started.whatsapp-cta:hover{background:#27272a}
+.get-started.whatsapp-cta .wa-icon{position:static;opacity:1;transform:none;width:18px;height:18px;fill:currentColor;flex-shrink:0}
+.get-started.whatsapp-cta:hover span,.get-started.whatsapp-cta:focus-visible span{transform:none}
 
 .yellow-glow{position:absolute;z-index:-1;width:62.6736vw;height:40.2626vw;background:linear-gradient(#fefef9 0%,#fefef0 20%,rgba(253,255,203,.333) 65%,#fefef0 90%,#fefef9 100%);pointer-events:none}
 .glow-left{left:-25.55%;top:454.39px}
