@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { ThinkingOrb } from 'thinking-orbs';
 
-const MSG_1 = "Hey! Can you build a fresh website for my iced coffee brand 'vela'? Bright blue sky vibe, floating iced coffees & our cold drinks.";
-const MSG_2 = "Whoa that looks super clean! Can you add our brand story section below the drinks too?";
-const MSG_3 = "Love it! We're launching in Dubai & Riyadh—switch the whole site to Arabic (RTL) please.";
-const MSG_4 = "Perfect!! Go ahead and publish it 🔥";
+const MSG_1 = "need a site for my iced coffee brand, vela. blue sky vibe with cold drinks";
+const MSG_2 = "nice. can u add our story part under the drinks?";
+const MSG_3 = "also we sell in dubai, can u make it arabic?";
+const MSG_4 = "looks good, let's launch it";
 
 // Total natural conversation loop: 29.5s
 const LOOP_MS = 29500;
@@ -212,8 +213,19 @@ function WhatsAppBuilderStage() {
       <div className="studio-window">
         {/* Frameless Split Workspace (No Browser Topbar) */}
         <div className="studio-body">
-          {/* LEFT: Realistic WhatsApp Chat */}
-          <aside className="wa-panel" aria-label="WhatsApp conversation with Teqrix">
+          {/* LEFT: Realistic WhatsApp Chat inside a Mobile Phone Frame */}
+          <div className="wa-phone-slot">
+            <div className="phone-frame">
+              <div className="phone-screen">
+                <div className="phone-statusbar" aria-hidden="true">
+                  <span className="phone-time">10:41</span>
+                  <div className="phone-island" />
+                  <div className="phone-sys-icons">
+                    <svg viewBox="0 0 18 12" width="14" height="9" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.8"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="0.8"/><rect x="9" y="2" width="3" height="10" rx="0.8"/><rect x="13.5" y="0" width="3" height="12" rx="0.8"/></svg>
+                    <svg viewBox="0 0 24 12" width="18" height="9" fill="none"><rect x="0.75" y="1" width="19.5" height="10" rx="2.5" stroke="currentColor" strokeWidth="1.4" opacity="0.5"/><rect x="2.5" y="2.7" width="15" height="6.6" rx="1.2" fill="currentColor"/><path d="M22 4v4a1.5 1.5 0 0 0 0-4z" fill="currentColor" opacity="0.55"/></svg>
+                  </div>
+                </div>
+                <aside className="wa-panel" aria-label="WhatsApp conversation with Teqrix">
             <div className="wa-header">
               <div className="wa-avatar">
                 <img src="/teqrix-icon.jpg" alt="Teqrix" />
@@ -259,11 +271,7 @@ function WhatsAppBuilderStage() {
 
               {botReply1 && (
                 <div className="wa-bubble incoming">
-                  <p>Love that vibe ☀️ Putting together your sky-blue hero &amp; cold drinks menu now...</p>
-                  <div className="wa-steps">
-                    <span className={showSite ? 'done' : ''}>{showSite ? '✓' : '○'} Sky Hero</span>
-                    <span className={showFavorites ? 'done' : ''}>{showFavorites ? '✓' : '○'} Cold Drinks</span>
-                  </div>
+                  <p>Got it. Putting the first draft together.</p>
                   <span className="wa-meta">10:41 AM</span>
                 </div>
               )}
@@ -283,7 +291,7 @@ function WhatsAppBuilderStage() {
 
               {botReply2 && (
                 <div className="wa-bubble incoming">
-                  <p>Done! Added your “Brewed slow, made for sunny days” story with the 18h cold steep stats 👇</p>
+                  <p>Added. Scrolled down so you can see it.</p>
                   <span className="wa-meta">10:42 AM</span>
                 </div>
               )}
@@ -303,7 +311,7 @@ function WhatsAppBuilderStage() {
 
               {botReply3 && (
                 <div className="wa-bubble incoming">
-                  <p>Switched everything to Arabic with full RTL layout 🇦🇪🇸🇦 Ready to go live?</p>
+                  <p>Done. Switched to Arabic, full RTL.</p>
                   <span className="wa-meta">10:43 AM</span>
                 </div>
               )}
@@ -323,7 +331,7 @@ function WhatsAppBuilderStage() {
 
               {botReply4 && (
                 <div className="wa-bubble incoming">
-                  <p>Published! Your site is live in English &amp; العربية 🚀</p>
+                  <p>Live now at vela.teqrix.app</p>
                   <div className="wa-link-card">
                     <img className="wa-link-thumb" src="/demo/vela-hero.jpg" alt="" />
                     <div>
@@ -350,16 +358,34 @@ function WhatsAppBuilderStage() {
                 </svg>
               </div>
             </div>
-          </aside>
+                </aside>
+                <div className="phone-home-bar" aria-hidden="true"><span /></div>
+              </div>
+            </div>
+          </div>
 
           {/* RIGHT: Full-Bleed Hyper-Realistic Live Website Preview */}
           <div className={'preview-panel' + (isArabic ? ' is-rtl' : '')} dir={isArabic ? 'rtl' : 'ltr'}>
             {!showSite ? (
               <div className="preview-empty">
-                <img className="empty-logo" src="/teqrix-icon.jpg" alt="Teqrix" />
+                <div className="empty-orb-wrap">
+                  <ThinkingOrb
+                    state="solving"
+                    size={64}
+                    theme="light"
+                    color="#18181b"
+                    paused={!playing}
+                  />
+                </div>
                 <div className="empty-badge">
-                  <span className="pulse-dot" />
-                  {msg1Sent ? 'Designing vela from your WhatsApp brief...' : 'Listening on WhatsApp...'}
+                  <ThinkingOrb
+                    state="solving"
+                    size={20}
+                    theme="light"
+                    color="#18181b"
+                    paused={!playing}
+                  />
+                  <span>{msg1Sent ? 'Building vela...' : 'Ready for your message'}</span>
                 </div>
                 <div className="skeleton-lines"><span /><span /><span /></div>
               </div>

@@ -31,6 +31,7 @@ textarea {
 .footer-root {
   isolation: isolate;
   width: 100%;
+  overflow-x: clip;
 }
 
 /* Keep the sticky/fixed header above all following sections */

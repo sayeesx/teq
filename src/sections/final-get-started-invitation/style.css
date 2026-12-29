@@ -5,6 +5,7 @@
 *{box-sizing:border-box}
 :scope{-webkit-font-smoothing:antialiased;margin:0;background:#fff;color:#000}
 .invitation{position:relative;height:46.875vw;overflow:hidden;isolation:isolate;background:#fff}
+.invitation::before{content:'';position:absolute;top:0;left:0;right:0;height:26%;min-height:110px;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.75) 38%,rgba(255,255,255,0) 100%);pointer-events:none;z-index:1}
 .base{position:absolute;inset:0;background-image:radial-gradient(circle at 26.6064% 100%, rgb(255, 255, 255) 0%, 5%, rgba(255, 255, 255, 0) 10%), radial-gradient(circle at 52.0345% 96.1198%, rgb(255, 255, 255) 0%, 17.5%, rgba(255, 255, 255, 0) 35%), radial-gradient(circle at 63.3398% 94.5475%, rgb(255, 255, 255) 0%, 0.5%, rgba(255, 255, 255, 0) 1%), radial-gradient(circle at 39.5752% 96.0417%, rgb(255, 255, 255) 0%, 17.5%, rgba(255, 255, 255, 0) 35%), radial-gradient(circle at 14.751% 100%, rgb(255, 255, 255) 0%, 7.5%, rgba(255, 255, 255, 0) 15%), radial-gradient(circle at 82.0133% 5.41992%, rgb(221, 236, 255) 0%, 17.5%, rgba(221, 236, 255, 0) 35%), radial-gradient(circle at 90.6755% 45.2083%, rgba(158, 179, 247, 0.59) 0%, 9.78%, rgba(158, 179, 247, 0) 20%), radial-gradient(circle at 93.877% 98.6719%, rgb(255, 255, 255) 0%, 20%, rgba(255, 255, 255, 0) 40%), radial-gradient(circle at 4.5166% 100%, rgb(255, 255, 255) 0%, 13%, rgba(255, 255, 255, 0) 26%), radial-gradient(circle at 5.60384% 9.86654%, rgb(81, 158, 239) 0%, 34.222%, rgba(81, 158, 239, 0) 71%), radial-gradient(circle at 61.1556% 51.0319%, rgba(206, 255, 126, 0) 0%, 16.536%, rgba(206, 255, 126, 0) 26%), radial-gradient(circle at 48.9014% 49.5215%, rgb(255, 255, 255) 0%, 100%, rgba(255, 255, 255, 0) 100%)}
 .drift{position:absolute;animation:final-get-started-invitation-drift 10s ease infinite;pointer-events:none}
 .drift.green{left:-57.9438vw;top:-23.8428vw;width:137.8461vw;height:69.8698vw}
@@ -13,8 +14,8 @@
 .green .paint{background:radial-gradient(circle,rgba(206,255,126,.93) 0%,rgba(223,249,148,0) 55.6743%)}
 .blue .paint{background:radial-gradient(circle,rgb(161,201,247) 0%,rgba(223,249,148,0) 45.9978%)}
 .pointer-glow{position:absolute;left:-10.2745vw;top:5.5015vw;width:116.4215vw;height:51.8359vw;background:radial-gradient(circle,rgba(206,255,126,.21) 0%,rgba(223,249,148,0) 55.6743%);transition:transform 500ms ease-out;pointer-events:none;transform:translate(-92vw,80vw)}
-.fade{position:absolute;bottom:0;width:100%;height:20vw;background:linear-gradient(0deg,white 0%,rgba(223,249,148,0) 55.6743%);pointer-events:none}
-.content{position:relative;width:54%;margin:auto;padding-top:13.020833vw;text-align:center}
+.fade{position:absolute;bottom:0;left:0;right:0;width:100%;height:28%;min-height:120px;background:linear-gradient(0deg,#fff 0%,rgba(255,255,255,.78) 38%,rgba(255,255,255,0) 100%);pointer-events:none;z-index:1}
+.content{position:relative;z-index:2;width:54%;margin:auto;padding-top:13.020833vw;text-align:center}
 h2{font-family:'Mona Sans',system-ui,-apple-system,sans-serif;font-size:6.770833vw;font-weight:400;letter-spacing:-.02em;line-height:1;margin:0}
 .cta{margin:3.541667vw auto 0;display:flex;align-items:center;justify-content:flex-end;width:179.266px;height:54px;border-radius:50px;background:#000;color:white;text-decoration:none;padding:0 10px 0 34px;transition:padding .2s ease;font-family:'Mona Sans',system-ui,-apple-system,sans-serif;font-size:20px;font-weight:400}
 .cta span{white-space:nowrap;margin-right:4px}
@@ -23,6 +24,6 @@ h2{font-family:'Mona Sans',system-ui,-apple-system,sans-serif;font-size:6.770833
 .cta:hover svg{fill:white}
 .cta:focus-visible{outline:2px solid black;outline-offset:5px}
 @media(max-width:1099px){.cta{width:auto;display:inline-flex;height:44px;padding:0 22px;font-size:16px}.cta svg{display:none}.cta:hover{padding:0 22px}.cta span{margin:0}}
-@media(max-width:767px){.invitation{height:500px}.content{width:88%;padding-top:135px}h2{font-size:48px}.cta{margin-top:35px}.fade{height:150px}}
+@media(max-width:767px){.invitation{height:auto;padding-bottom:84px}.invitation::before{height:76px;min-height:0}.content{width:90%;padding-top:72px}h2{font-size:44px;line-height:1.05}.cta{margin-top:28px}.fade{height:80px;min-height:0}}
 
 }

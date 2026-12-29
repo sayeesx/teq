@@ -19,6 +19,6 @@ a.plain-link{color:inherit;text-decoration:none}
 @media(max-width:800px){.faq-section{grid-template-columns:1fr;padding:48px 24px 40px;gap:36px}h2{margin:0;position:static;font-size:36px;line-height:1.1;width:auto;letter-spacing:-.72px}h2 br{display:none}.faq-list{margin-top:0}.answer p{width:calc(100% - 42px)}button{height:auto;min-height:79px;padding-top:20px;padding-bottom:20px}.plus{margin-top:8px}.answer{padding-bottom:32px}}
 button>span{position:absolute;top:26px;left:18px;right:84px}
 .faq-row:last-child button{height:76px}
-@media(max-width:800px){button>span{position:static}.faq-row:last-child button{height:auto}}
+@media(max-width:800px){button>span{position:static;padding-right:34px}.faq-row:last-child button{height:auto;min-height:76px}}
 
 }

@@ -30,7 +30,7 @@ button{font:inherit}
 .explore:hover span,.explore:focus-visible span{transform:translateX(-10px)}
 .explore:hover svg,.explore:focus-visible svg{opacity:1;transform:translateX(0)}
 a:focus-visible,button:focus-visible{outline:2px solid #535a85;outline-offset:4px}
-@media(max-width:700px){.showcase{height:780px;min-height:100svh}.intro{top:340px;white-space:normal;width:94%}.intro h1{font-size:34px;line-height:1.08;letter-spacing:-.68px}.intro p{font-size:15px}.gallery{top:100px}.customer-label{font-size:12px}.explore{width:180px;height:52px}.play-symbol{width:35px;height:35px}}
+@media(max-width:700px){.showcase{height:540px;min-height:0}.intro{top:210px;white-space:normal;width:94%}.intro h1{font-size:34px;line-height:1.08;letter-spacing:-.68px}.intro p{font-size:15px}.gallery{top:24px}.customer-label{font-size:12px}.explore{width:180px;height:52px}.play-symbol{width:35px;height:35px}}
 @media(prefers-reduced-motion:reduce){.customer-label,.explore span,.explore svg{transition:none}}
 
 }

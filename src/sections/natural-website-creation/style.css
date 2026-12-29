@@ -24,13 +24,23 @@ p{margin:0;font-size:16px;line-height:20.8px;font-weight:400}
 .glow-right{left:62.8993%;top:353.984px}
 
 /* Frameless Stage (No Browser Topbar) */
-.creation-film.studio-stage{display:block;position:relative;margin:37.5px 0 0;width:100%;aspect-ratio:1305/650;min-height:560px;cursor:pointer;filter:drop-shadow(5.04px 6.48px 28.8px rgba(50,48,126,.22));user-select:none}
-.studio-window{width:100%;height:100%;border-radius:22px;overflow:hidden;background:#ffffff;border:1px solid rgba(15,23,42,.08);display:flex;flex-direction:column}
-.studio-body{flex:1;display:grid;grid-template-columns:33% 67%;min-height:0;height:100%}
+.creation-film.studio-stage{display:block;position:relative;margin:37.5px 0 0;width:100%;aspect-ratio:1305/650;min-height:560px;cursor:pointer;user-select:none}
+.studio-window{width:100%;height:100%;border-radius:24px;overflow:hidden;background:transparent;border:0;display:flex;flex-direction:column}
+.studio-body{flex:1;display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:stretch;min-height:0;height:100%}
 
-/* LEFT: Realistic WhatsApp Chat */
-.wa-panel{display:flex;flex-direction:column;border-right:1px solid rgba(0,0,0,.08);background:#efeae2;min-height:0;height:100%;position:relative}
-.wa-header{height:60px;flex-shrink:0;background:#075e54;color:#fff;display:flex;align-items:center;padding:0 14px;gap:11px}
+/* LEFT: Realistic Mobile Phone Frame wrapping WhatsApp Chat */
+.wa-phone-slot{display:flex;align-items:center;justify-content:center;min-height:0;height:100%}
+.phone-frame{height:100%;max-height:610px;width:auto;max-width:300px;aspect-ratio:9/19.2;padding:4px;border-radius:36px;background:#18181b;border:1.5px solid #27272a;box-shadow:none;display:flex;flex-direction:column;position:relative}
+.phone-screen{flex:1;min-height:0;border-radius:32px;overflow:hidden;background:#efeae2;display:flex;flex-direction:column;position:relative}
+.phone-statusbar{height:30px;flex-shrink:0;background:#075e54;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:11px;font-weight:600;position:relative}
+.phone-time{letter-spacing:.2px;font-variant-numeric:tabular-nums}
+.phone-island{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:74px;height:19px;border-radius:999px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone-sys-icons{display:flex;align-items:center;gap:5px;opacity:.92}
+.phone-home-bar{height:16px;flex-shrink:0;background:#f0f2f5;display:flex;align-items:center;justify-content:center}
+.phone-home-bar span{width:104px;height:4px;border-radius:999px;background:rgba(15,23,42,.28);display:block}
+
+.wa-panel{flex:1;display:flex;flex-direction:column;border-right:0;background:#efeae2;min-height:0;position:relative}
+.wa-header{height:54px;flex-shrink:0;background:#075e54;color:#fff;display:flex;align-items:center;padding:0 12px;gap:10px}
 .wa-avatar{position:relative;width:38px;height:38px;border-radius:50%;flex-shrink:0;border:1.5px solid rgba(255,255,255,.28)}
 .wa-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .wa-online-dot{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#25d366;border:2px solid #075e54}
@@ -78,13 +88,13 @@ p{margin:0;font-size:16px;line-height:20.8px;font-weight:400}
 .wa-send-btn.active{background:#008069;transform:scale(1.05)}
 
 /* RIGHT: Hyper-Realistic vela Website Preview */
-.preview-panel{position:relative;display:flex;flex-direction:column;background:#ffffff;color:#0f172a;overflow:hidden;height:100%;min-height:0}
+.preview-panel{position:relative;display:flex;flex-direction:column;background:#ffffff;color:#0f172a;overflow:hidden;height:100%;min-height:0;border-radius:22px;border:1px solid rgba(15,23,42,.08);box-shadow:none}
 .preview-panel.is-rtl{font-family:'Mona Sans','Cairo',system-ui,sans-serif}
 .preview-panel.is-rtl h2,.preview-panel.is-rtl h3,.preview-panel.is-rtl h4{font-family:'Mona Sans','Cairo',system-ui,sans-serif;letter-spacing:0}
 
 .preview-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;background:#fbfaf7;background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1px);background-size:20px 20px}
-.empty-logo{width:56px;height:56px;border-radius:16px;object-fit:cover;animation:natural-website-creation-pulse 2s infinite ease-in-out;box-shadow:0 12px 28px rgba(76,29,149,.28)}
-.empty-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(0,0,0,.08);padding:8px 16px;border-radius:999px;font-size:13px;color:#334155;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.empty-orb-wrap{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(24,24,27,.07) 0%,rgba(24,24,27,0) 70%)}
+.empty-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(24,24,27,.12);padding:7px 15px 7px 10px;border-radius:999px;font-size:13px;font-weight:500;color:#18181b;box-shadow:0 4px 16px rgba(0,0,0,.06)}
 .pulse-dot{width:8px;height:8px;border-radius:50%;background:#25d366;display:inline-block}
 .skeleton-lines{display:flex;flex-direction:column;gap:8px;width:220px;opacity:.45}
 .skeleton-lines span{height:8px;border-radius:99px;background:#cbd5e1;display:block}
@@ -155,7 +165,7 @@ p{margin:0;font-size:16px;line-height:20.8px;font-weight:400}
   .creation-film.studio-stage{margin-top:2.604vw}
 }
 @media(max-width:1024px){
-  .studio-body{grid-template-columns:39% 61%}
+  .studio-body{grid-template-columns:310px minmax(0,1fr);gap:18px}
   .vela-nav-links{display:none}
   .vela-hero-bottom h2{font-size:30px}
 }
@@ -164,9 +174,11 @@ p{margin:0;font-size:16px;line-height:20.8px;font-weight:400}
   .section-intro{display:block}
   h1{font-size:38px;width:min(100%,480px)}
   .section-copy{width:min(100%,440px);padding:24px 0 0}
-  .creation-film.studio-stage{margin-top:28px;aspect-ratio:auto;min-height:auto}
-  .studio-body{grid-template-columns:1fr}
-  .wa-panel{height:400px;border-right:0;border-bottom:1px solid rgba(0,0,0,.08)}
+  .creation-film.studio-stage{margin-top:28px;aspect-ratio:auto;min-height:auto;filter:none}
+  .studio-body{grid-template-columns:1fr;gap:22px}
+  .wa-phone-slot{height:auto}
+  .phone-frame{width:100%;max-width:296px;height:auto;max-height:none;aspect-ratio:9/19.2;margin:0 auto}
+  .wa-panel{height:auto;border-right:0;border-bottom:0}
   .preview-panel{height:520px}
   .vela-hero{height:360px}
   .vela-hero-bottom{flex-direction:column;align-items:flex-start}
