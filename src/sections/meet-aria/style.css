@@ -11,8 +11,8 @@ main{width:100%}
 .aria-section{width:100%;overflow:hidden;position:relative;background:#fff}
 .aria-section::before,.aria-section::after{content:'';position:absolute;left:0;right:0;pointer-events:none;z-index:2}
 .aria-section::before{top:0;height:20%;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.72) 38%,rgba(255,255,255,0) 100%)}
-.aria-section::after{bottom:0;height:28%;background:linear-gradient(0deg,#fff 0%,rgba(255,255,255,.78) 38%,rgba(255,255,255,0) 100%)}
-.scene{position:absolute;width:1440px;height:862.5px;transform-origin:top left;background:linear-gradient(180deg,#fff 0%,#efffe5 22%,#e6ffcb 52%,#dcf0ff 78%,#fff 100%)}
+.aria-section::after{bottom:0;height:30%;background:linear-gradient(0deg,#dcf0ff 0%,rgba(220,240,255,.78) 40%,rgba(220,240,255,0) 100%)}
+.scene{position:absolute;width:1440px;height:862.5px;transform-origin:top left;background:linear-gradient(180deg,#fff 0%,#efffe5 20%,#e6ffcb 50%,#dcf0ff 80%,#dcf0ff 100%)}
 .prompts{position:absolute;inset:0}
 .prompt{position:absolute;left:0;height:35px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(100deg,rgba(255,255,255,.5) 30%,rgba(219,255,159,.1));box-shadow:inset -2.51px -2.51px 2.51px #fff,inset 2.51px 2.51px 2.51px #fcfcfc,0 19.19px 39.51px #0000001a;white-space:nowrap;font:400 12px/16px 'Mona Sans',system-ui,-apple-system,sans-serif}
 .prompt span{background:linear-gradient(90deg,#000,#49877e);background-clip:text;-webkit-text-fill-color:transparent}
@@ -36,9 +36,9 @@ h1{position:absolute;top:308.23px;left:0;width:100%;margin:0;text-align:center;f
 .get-started:hover svg{opacity:1;transform:translateX(0)}
 .get-started:focus-visible{outline:3px solid #1a6aff;outline-offset:4px}
 @media(max-width:600px){
-  .aria-section{height:500px !important;min-height:500px;background:linear-gradient(180deg,#fff 0%,#efffe5 18%,#e6ffcb 50%,#dcf0ff 82%,#fff 100%)}
+  .aria-section{height:500px !important;min-height:500px;background:linear-gradient(180deg,#fff 0%,#efffe5 18%,#e6ffcb 50%,#dcf0ff 82%,#dcf0ff 100%)}
   .aria-section::before{height:22%;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.7) 40%,rgba(255,255,255,0) 100%)}
-  .aria-section::after{height:26%;background:linear-gradient(0deg,#fff 0%,rgba(255,255,255,.75) 40%,rgba(255,255,255,0) 100%)}
+  .aria-section::after{height:26%;background:linear-gradient(0deg,#dcf0ff 0%,rgba(220,240,255,.78) 40%,rgba(220,240,255,0) 100%)}
   .scene{left:50%;top:50%;transform-origin:center center;transform:translate(-50%,-50%) scale(.56) !important;background:transparent}
   h1{font-size:56px;line-height:1.12}
   .word-window{height:82px}

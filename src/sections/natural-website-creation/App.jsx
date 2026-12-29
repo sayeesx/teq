@@ -163,8 +163,26 @@ function WhatsAppBuilderStage() {
   useEffect(() => {
     const el = chatRef.current;
     if (!el) return;
-    el.scrollTo({ top: el.scrollHeight, behavior: elapsed < 400 ? 'auto' : 'smooth' });
+    const scrollToEnd = () => {
+      el.scrollTo({ top: el.scrollHeight, behavior: elapsed < 400 ? 'auto' : 'smooth' });
+    };
+    const raf = requestAnimationFrame(scrollToEnd);
+    const t = setTimeout(scrollToEnd, 180);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(t);
+    };
   }, [msgCount, elapsed < 400]);
+
+  useEffect(() => {
+    const el = chatRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => {
+      el.scrollTop = el.scrollHeight;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // Choreographed smooth scroll of the live website preview
   const scrollPhase =
@@ -333,7 +351,14 @@ function WhatsAppBuilderStage() {
                 <div className="wa-bubble incoming">
                   <p>Live now at vela.teqrix.app</p>
                   <div className="wa-link-card">
-                    <img className="wa-link-thumb" src="/demo/vela-hero.jpg" alt="" />
+                    <img
+                      className="wa-link-thumb"
+                      src="/demo/vela-hero.jpg"
+                      alt=""
+                      onLoad={() => {
+                        if (chatRef.current) chatRef.current.scrollTop = chatRef.current.scrollHeight;
+                      }}
+                    />
                     <div>
                       <strong>vela — Cold Brew &amp; Iced Lattes</strong>
                       <span>vela.teqrix.app · Live</span>
