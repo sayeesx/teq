@@ -1,0 +1,24 @@
+@scope (.website-builder-faqs-root) {
+
+*{box-sizing:border-box}
+:scope{margin:0;color:#000;background:#fff;font-family:'Mona Sans',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.faq-section{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,747.5px);padding:74.984375px max(calc((100vw - 1440px)/2 + 67.25px),calc(4.6875vw - .25px)) 44.984375px;max-width:1800px;margin:0 auto;align-items:start}
+h2{font-family:'Mona Sans',system-ui,-apple-system,sans-serif;font-size:48px;font-weight:400;line-height:1.1;letter-spacing:-.96px;margin:0 0 163.1875px;width:288px;position:sticky;top:100px}
+.faq-list{margin-top:2px;margin-right:.5px;border-bottom:1px solid #808080}
+.faq-row{border-top:1px solid #808080}
+h3{margin:0;font-family:'Mona Sans',system-ui,-apple-system,sans-serif;font-size:16px;font-weight:500;line-height:24px}
+button{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:79px;padding:0 18px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+button:focus-visible{outline:2px solid #116dff;outline-offset:-3px}
+.plus{width:20px;height:20px;flex-shrink:0;fill:#000624;transform:rotate(0);transition:transform 250ms cubic-bezier(.39,.575,.565,1);position:absolute;right:18px;top:28.140625px;margin:0}
+.is-open .plus{transform:rotate(135deg)}
+.answer{padding:0 0 45.1875px 18px}
+.answer p{font-family:'Mona Sans',system-ui,-apple-system,sans-serif;font-size:16px;font-weight:400;line-height:24px;margin:-2px 0 0;width:calc(100% - 142.5px)}
+a{color:#1155cc;text-decoration:underline}
+a.plain-link{color:inherit;text-decoration:none}
+@media(min-width:1800px){.faq-section{padding-left:84px;padding-right:84px}}
+@media(max-width:800px){.faq-section{grid-template-columns:1fr;padding:48px 24px 40px;gap:36px}h2{margin:0;position:static;font-size:36px;line-height:1.1;width:auto;letter-spacing:-.72px}h2 br{display:none}.faq-list{margin-top:0}.answer p{width:calc(100% - 42px)}button{height:auto;min-height:79px;padding-top:20px;padding-bottom:20px}.plus{margin-top:8px}.answer{padding-bottom:32px}}
+button>span{position:absolute;top:26px;left:18px;right:84px}
+.faq-row:last-child button{height:76px}
+@media(max-width:800px){button>span{position:static}.faq-row:last-child button{height:auto}}
+
+}

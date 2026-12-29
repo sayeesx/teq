@@ -1,0 +1,74 @@
+[
+  {
+    "title": "eCommerce",
+    "desc": "Launch custom online stores, multi-vendor marketplaces, and mobile shopping apps engineered for high conversion and seamless inventory management.",
+    "label": "Build an eCommerce Platform",
+    "href": "mailto:hello@teqrix.com?subject=eCommerce%20Development%20Inquiry",
+    "image": {
+      "alt": "Custom eCommerce storefront built by Teqrix"
+    }
+  },
+  {
+    "title": "Scheduling",
+    "desc": "Custom appointment, booking, and workforce scheduling software built for clinics, salons, logistics, and service teams across web and mobile.",
+    "label": "Build a Booking System",
+    "href": "mailto:hello@teqrix.com?subject=Scheduling%20Software%20Inquiry",
+    "image": {
+      "alt": "Custom booking and scheduling calendar built by Teqrix"
+    }
+  },
+  {
+    "title": "CRM & Leads",
+    "desc": "Capture every inquiry and manage your entire sales pipeline—from proposals to automated invoicing—inside software tailored to your sales team.",
+    "label": "Build Your Custom CRM",
+    "href": "mailto:hello@teqrix.com?subject=CRM%20Development%20Inquiry",
+    "image": {
+      "alt": "Custom CRM and lead management portal built by Teqrix"
+    }
+  },
+  {
+    "title": "Corporate Web",
+    "desc": "Stand out with a fast, conversion-focused business website that showcases your brand, wins global clients, and scales effortlessly.",
+    "label": "Build Your Business Website",
+    "href": "mailto:hello@teqrix.com?subject=Website%20Development%20Inquiry",
+    "image": {
+      "alt": "Custom corporate website designed by Teqrix"
+    }
+  },
+  {
+    "title": "Content & CMS",
+    "desc": "Publish articles, documentation, and dynamic content effortlessly with headless CMS architectures engineered for speed and organic search.",
+    "label": "Build a Custom CMS",
+    "href": "mailto:hello@teqrix.com?subject=CMS%20Development%20Inquiry",
+    "image": {
+      "alt": "Custom publishing and editorial platform built by Teqrix"
+    }
+  },
+  {
+    "title": "EdTech & LMS",
+    "desc": "Deliver interactive online courses, student portals, and mobile learning apps with assessments, certifications, and subscription billing.",
+    "label": "Build an Learning Platform",
+    "href": "mailto:hello@teqrix.com?subject=EdTech%20Development%20Inquiry",
+    "image": {
+      "alt": "Online learning platform engineered by Teqrix"
+    }
+  },
+  {
+    "title": "Events",
+    "desc": "Manage ticketing, attendee check-ins, and live schedules across web and mobile apps for seamless in-person and virtual events.",
+    "label": "Build an Event Platform",
+    "href": "mailto:hello@teqrix.com?subject=Event%20Platform%20Inquiry",
+    "image": {
+      "alt": "Event management and ticketing system built by Teqrix"
+    }
+  },
+  {
+    "title": "Payments",
+    "desc": "Integrate global and Indian payment gateways, recurring billing, and automated reconciliation securely into your web and mobile apps.",
+    "label": "Integrate Payments",
+    "href": "mailto:hello@teqrix.com?subject=Payment%20Integration%20Inquiry",
+    "image": {
+      "alt": "Multi-gateway payment checkout engineered by Teqrix"
+    }
+  }
+]

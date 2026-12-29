@@ -1,0 +1,51 @@
+[
+  {
+    "question": "What does Teqrix build?",
+    "answer": "Teqrix is a software and mobile app development company building custom software, websites, and iOS & Android apps for growing businesses. From internal ERP and CRM platforms to customer-facing eCommerce sites and native mobile applications, we handle product design, engineering, cloud deployment, and long-term support.",
+    "links": []
+  },
+  {
+    "question": "Where is Teqrix located and which countries do you serve?",
+    "answer": "Teqrix is registered in India and serves clients globally across 12+ countries. Our headquarters is located at Unit No. 2D, Second Floor, KSITIL Special Economic Zone, Sahya Building, Govt. Cyberpark, Kozhikode, Kerala 673016, with additional branches in Thrissur, Kerala and Bangalore, Karnataka.",
+    "links": []
+  },
+  {
+    "question": "Do you develop both iOS and Android mobile apps?",
+    "answer": "Yes. We design and engineer native iOS and Android apps as well as cross-platform mobile applications with smooth performance, secure API backends, push notifications, and complete App Store and Google Play publishing support.",
+    "links": []
+  },
+  {
+    "question": "Can Teqrix build custom websites and web applications?",
+    "answer": "Absolutely. Whether you need a high-converting corporate website, an online store, a SaaS web application, or a custom booking and operations portal, our team builds fast, responsive, SEO-ready web products tailored to your brand.",
+    "links": []
+  },
+  {
+    "question": "How do I contact Teqrix to start a project?",
+    "answer": "You can email our team directly at hello@teqrix.com or call us at +91 73565 68111. Share a brief overview of your goals and timeline, and we will schedule a discovery call to map out scope, architecture, and transparent pricing.",
+    "links": [
+      {
+        "text": "hello@teqrix.com",
+        "url": "mailto:hello@teqrix.com"
+      },
+      {
+        "text": "+91 73565 68111",
+        "url": "tel:+917356568111"
+      }
+    ]
+  },
+  {
+    "question": "Do you provide cloud hosting, security, and post-launch support?",
+    "answer": "Yes. Every product we ship is backed by reliable cloud-native infrastructure, end-to-end encryption, automated backups, and ongoing maintenance plans so your software and mobile apps stay fast, secure, and up to date.",
+    "links": []
+  },
+  {
+    "question": "Can you integrate payments, CRMs, and third-party APIs?",
+    "answer": "Yes. We regularly integrate payment gateways, accounting systems, shipping providers, CRM platforms, and custom enterprise APIs so all of your business tools work together seamlessly.",
+    "links": []
+  },
+  {
+    "question": "How do you ensure code quality and SEO performance?",
+    "answer": "We follow modern engineering standards—clean modular code, automated testing, accessibility best practices, and technical SEO optimization—so your websites rank strongly in search engines and your apps scale reliably.",
+    "links": []
+  }
+]

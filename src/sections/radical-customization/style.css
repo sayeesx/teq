@@ -1,0 +1,37 @@
+@scope (.radical-customization-root) {
+
+*{box-sizing:border-box}
+:scope,:scope,#root{margin:0;min-height:100%;width:100%}
+:scope{color:#000;background:white;font-family:'Mona Sans',system-ui,-apple-system,sans-serif}
+main{overflow:clip}
+.customization{height:3474px;padding:97.5px 0 75px;position:relative}
+.pin{position:sticky;top:100px;height:900px}
+header{display:flex;justify-content:space-between;margin:0 6.14583vw 0 4.6875vw;height:134.15625px;align-items:flex-start}
+h2{font-family:'Mona Sans',system-ui,-apple-system,sans-serif;font-size:48px;line-height:1.14;font-weight:400;letter-spacing:-.48px;margin:0;width:743.25px}
+.intro{width:410.25px;padding-top:19.09375px;flex-shrink:0}
+.intro p{font-size:16px;line-height:20.8px;margin:0 0 25px}
+.intro a{color:inherit}
+.start{height:48px;width:147px;display:flex;align-items:center;justify-content:center;border-radius:30px;background:#000;color:white!important;text-decoration:none;font-size:16px;position:relative;transition:background .25s,width .25s}
+.start span{position:absolute;right:22px;opacity:0;transform:translateX(-8px);transition:.25s}
+.start:hover{background:#333;width:169px;padding-right:18px}
+.start:hover span{opacity:1;transform:translateX(0)}
+.viewport{margin-top:106.125px;width:100%;overflow:visible}
+.track{display:flex;gap:1.5625vw;padding-left:4.6875vw;width:max-content;will-change:transform}
+.card{position:relative;width:36.875vw;height:549.765625px;flex-shrink:0;border-radius:18px;outline-offset:4px;cursor:default;overflow:hidden}
+.background{position:absolute;inset:1px 1px auto;width:calc(100% - 2px);height:536.765625px;object-fit:cover;border-radius:12px 12px 0 0}
+.card video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.card canvas{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1416/1260;border-radius:10px 10px 0 0}
+.fade{position:absolute;left:-.5%;bottom:0;width:101%;height:225.59375px;background:linear-gradient(rgba(255,255,255,0) 0%,rgba(255,255,255,.6) 49.77%),linear-gradient(rgba(255,255,255,0),#fff),linear-gradient(0deg,#fff,rgba(255,255,255,0) 93.02%);pointer-events:none}
+.caption{position:absolute;left:6.527%;right:6.527%;top:429.125px}
+.caption h3{font-family:'Mona Sans',system-ui,-apple-system,sans-serif;font-weight:500;font-size:16.2px;line-height:21.06px;margin:0 0 6.984375px}
+.caption p{color:#514b3d;font-size:16px;line-height:20.8px;margin:0;width:89.08%}
+@media(max-width:900px){.customization{height:2900px;padding-top:50px}.pin{top:35px;height:800px}header{height:210px;margin-right:4.6875vw;gap:25px}h2{font-size:36px;width:55%;letter-spacing:-.8px}.intro{width:38%;padding-top:0}.viewport{margin-top:50px}.card{width:65vw}.track{gap:3vw}.background{height:100%}.caption{top:auto;bottom:35px}.card canvas{width:100%}.caption p{width:100%}}
+@media(prefers-reduced-motion:reduce){.start,.start span{transition:none}}
+.start{font-family:'Mona Sans',system-ui,-apple-system,sans-serif}
+.start,.start:hover{width:147.15625px;background:#000;transition:padding .2s}
+.start:hover{padding-right:16px}
+.start span{right:16px;transition:.2s}
+.start{font-family:'Mona Sans',system-ui,-apple-system,sans-serif;font-weight:400}
+:scope{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+}

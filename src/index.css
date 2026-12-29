@@ -1,0 +1,40 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: clip;
+  background: #ffffff;
+  font-family: 'Mona Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.header-navigation-website-root,
+.natural-website-creation-root,
+.business-solutions-root,
+.meet-aria-root,
+.website-foundations-root,
+.domain-search-root,
+.analytics-and-business-root,
+.daily-business-operations-root,
+.marketing-and-repeat-visits-root,
+.manage-from-any-device-root,
+.customer-website-showcase-root,
+.final-get-started-invitation-root,
+.website-builder-faqs-root,
+.footer-root {
+  isolation: isolate;
+  width: 100%;
+}
+
+/* Keep the sticky/fixed header above all following sections */
+.header-navigation-website-root {
+  position: relative;
+  z-index: 100;
+}

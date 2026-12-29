@@ -1,0 +1,179 @@
+@keyframes natural-website-creation-pop{0%{opacity:0;transform:translateY(8px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes natural-website-creation-dot{0%,80%,100%{opacity:.28;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@keyframes natural-website-creation-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes natural-website-creation-pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.07);opacity:1}}
+
+@scope (.natural-website-creation-root) {
+
+*{box-sizing:border-box}
+:scope{-webkit-font-smoothing:antialiased;margin:0;background:white;color:#000;font-family:'Mona Sans',system-ui,-apple-system,sans-serif}
+a{color:inherit}
+.natural-creation{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:74.484375px 4.6875% 48px;background:white}
+.section-intro{position:relative;display:flex;justify-content:space-between;align-items:flex-start;width:100%;z-index:1}
+h1{font-family:'Mona Sans',system-ui,-apple-system,sans-serif;font-size:48px;line-height:1.14;font-weight:400;letter-spacing:-.48px;margin:0;width:477.75px}
+.section-copy{width:418.75px;padding-top:13.5px;padding-right:37.75px}
+p{margin:0;font-size:16px;line-height:20.8px;font-weight:400}
+.get-started{position:relative;display:flex;align-items:center;justify-content:center;width:154px;height:48px;border-radius:28px;background:#000;color:#fff;text-decoration:none;margin-top:18px;font-size:16px;line-height:24px}
+.get-started span{transition:transform .2s ease}
+.get-started svg{position:absolute;right:16px;fill:currentColor;opacity:0;transform:translateX(-5px);transition:opacity .2s ease,transform .2s ease}
+.get-started:hover span,.get-started:focus-visible span{transform:translateX(-8px)}
+.get-started:hover svg,.get-started:focus-visible svg{opacity:1;transform:translateX(0)}
+
+.yellow-glow{position:absolute;z-index:-1;width:62.6736vw;height:40.2626vw;background:linear-gradient(#fefef9 0%,#fefef0 20%,rgba(253,255,203,.333) 65%,#fefef0 90%,#fefef9 100%);pointer-events:none}
+.glow-left{left:-25.55%;top:454.39px}
+.glow-right{left:62.8993%;top:353.984px}
+
+/* Frameless Stage (No Browser Topbar) */
+.creation-film.studio-stage{display:block;position:relative;margin:37.5px 0 0;width:100%;aspect-ratio:1305/650;min-height:560px;cursor:pointer;filter:drop-shadow(5.04px 6.48px 28.8px rgba(50,48,126,.22));user-select:none}
+.studio-window{width:100%;height:100%;border-radius:22px;overflow:hidden;background:#ffffff;border:1px solid rgba(15,23,42,.08);display:flex;flex-direction:column}
+.studio-body{flex:1;display:grid;grid-template-columns:33% 67%;min-height:0;height:100%}
+
+/* LEFT: Realistic WhatsApp Chat */
+.wa-panel{display:flex;flex-direction:column;border-right:1px solid rgba(0,0,0,.08);background:#efeae2;min-height:0;height:100%;position:relative}
+.wa-header{height:60px;flex-shrink:0;background:#075e54;color:#fff;display:flex;align-items:center;padding:0 14px;gap:11px}
+.wa-avatar{position:relative;width:38px;height:38px;border-radius:50%;flex-shrink:0;border:1.5px solid rgba(255,255,255,.28)}
+.wa-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.wa-online-dot{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#25d366;border:2px solid #075e54}
+.wa-contact{flex:1;min-width:0}
+.wa-name{display:flex;align-items:center;gap:5px;font-size:14.5px;font-weight:600;line-height:1.2}
+.wa-verified{flex-shrink:0}
+.wa-status{font-size:11.5px;color:rgba(255,255,255,.8);margin-top:2px}
+.wa-status.is-typing{color:#86efac;font-weight:500}
+.wa-header-icons{display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.88)}
+
+.wa-messages{flex:1;padding:14px 12px 12px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;scrollbar-width:none;background-color:#efeae2;background-image:radial-gradient(rgba(11,20,26,.055) 1px,transparent 1px);background-size:16px 16px}
+.wa-messages::-webkit-scrollbar{display:none}
+.wa-date-pill{align-self:center;background:rgba(255,255,255,.92);color:#54656f;font-size:10px;font-weight:600;letter-spacing:.4px;padding:3px 10px;border-radius:7px;box-shadow:0 1px 1px rgba(0,0,0,.06);flex-shrink:0}
+
+.wa-bubble{max-width:89%;padding:8px 10px 6px;border-radius:10px;font-size:12.4px;line-height:1.44;color:#111b21;box-shadow:0 1px 1.5px rgba(11,20,26,.12);animation:natural-website-creation-pop .28s cubic-bezier(.2,.8,.2,1) both;flex-shrink:0}
+.wa-bubble p{font-size:12.4px;line-height:1.44;margin:0}
+.wa-bubble.outgoing{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px}
+.wa-bubble.incoming{align-self:flex-start;background:#ffffff;border-top-left-radius:2px}
+.wa-meta{display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:9.5px;color:#667781;margin-top:3px}
+.wa-ticks{color:#8696a0}
+.wa-ticks.read{color:#53bdeb}
+
+.typing-bubble{padding:10px 14px}
+.typing-dots{display:inline-flex;gap:4px;align-items:center}
+.typing-dots i{width:6px;height:6px;border-radius:50%;background:#667781;display:block;animation:natural-website-creation-dot 1.1s infinite ease-in-out}
+.typing-dots i:nth-child(2){animation-delay:.18s}
+.typing-dots i:nth-child(3){animation-delay:.36s}
+
+.wa-steps{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.wa-steps span{font-size:10.5px;padding:2px 7px;border-radius:6px;background:#f1f5f9;color:#475569;transition:all .25s ease}
+.wa-steps span.done{background:#dcfce7;color:#15803d;font-weight:600}
+
+.wa-link-card{margin-top:7px;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:#f0f2f5;border-left:3px solid #25d366}
+.wa-link-thumb{width:34px;height:34px;border-radius:6px;object-fit:cover;flex-shrink:0}
+.wa-link-card strong{display:block;font-size:11.5px;color:#111b21}
+.wa-link-card span{display:block;font-size:10px;color:#667781}
+
+.wa-composer{height:54px;flex-shrink:0;background:#f0f2f5;padding:8px 10px;display:flex;align-items:center;gap:8px;border-top:1px solid rgba(0,0,0,.06)}
+.wa-input-box{flex:1;height:38px;background:#fff;border-radius:20px;padding:0 13px;display:flex;align-items:center;gap:7px;overflow:hidden;border:1px solid rgba(0,0,0,.05)}
+.wa-emoji{font-size:15px;color:#667781;flex-shrink:0}
+.wa-input-text{font-size:12.2px;color:#8696a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center}
+.wa-input-text.has-text{color:#111b21}
+.wa-caret{display:inline-block;width:1.5px;height:14px;background:#008069;margin-left:1px;animation:natural-website-creation-blink .85s infinite}
+.wa-send-btn{width:38px;height:38px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s ease,background .2s ease}
+.wa-send-btn.active{background:#008069;transform:scale(1.05)}
+
+/* RIGHT: Hyper-Realistic vela Website Preview */
+.preview-panel{position:relative;display:flex;flex-direction:column;background:#ffffff;color:#0f172a;overflow:hidden;height:100%;min-height:0}
+.preview-panel.is-rtl{font-family:'Mona Sans','Cairo',system-ui,sans-serif}
+.preview-panel.is-rtl h2,.preview-panel.is-rtl h3,.preview-panel.is-rtl h4{font-family:'Mona Sans','Cairo',system-ui,sans-serif;letter-spacing:0}
+
+.preview-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;background:#fbfaf7;background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1px);background-size:20px 20px}
+.empty-logo{width:56px;height:56px;border-radius:16px;object-fit:cover;animation:natural-website-creation-pulse 2s infinite ease-in-out;box-shadow:0 12px 28px rgba(76,29,149,.28)}
+.empty-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(0,0,0,.08);padding:8px 16px;border-radius:999px;font-size:13px;color:#334155;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#25d366;display:inline-block}
+.skeleton-lines{display:flex;flex-direction:column;gap:8px;width:220px;opacity:.45}
+.skeleton-lines span{height:8px;border-radius:99px;background:#cbd5e1;display:block}
+.skeleton-lines span:nth-child(2){width:76%}
+.skeleton-lines span:nth-child(3){width:54%}
+
+.vela-viewport{flex:1;overflow-y:auto;scrollbar-width:none;background:#ffffff;scroll-behavior:smooth}
+.vela-viewport::-webkit-scrollbar{display:none}
+.reveal-in{animation:natural-website-creation-pop .45s cubic-bezier(.22,1,.36,1) both}
+.pop-in{animation:natural-website-creation-pop .32s cubic-bezier(.22,1,.36,1) both}
+
+/* 1. Sky-Blue Cloud Hero matching reference */
+.vela-hero{position:relative;width:100%;height:420px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:18px 26px 26px;background:#38bdf8}
+.vela-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0}
+.vela-watermark{position:absolute;top:36%;left:50%;transform:translate(-50%,-50%);font-size:74px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.16);white-space:nowrap;pointer-events:none;z-index:1;mix-blend-mode:overlay}
+
+.vela-nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between}
+.vela-brand{font-size:21px;font-weight:800;color:#ffffff;letter-spacing:-.5px;text-shadow:0 1px 10px rgba(0,60,120,.2)}
+.vela-nav-links{display:flex;gap:18px;font-size:12px;font-weight:500;color:rgba(255,255,255,.94);text-shadow:0 1px 6px rgba(0,50,100,.22)}
+.vela-pill-white{background:#ffffff;color:#111827;font-size:11.5px;font-weight:600;padding:8px 16px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+
+.vela-hero-bottom{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.vela-hero-bottom.visible{opacity:1;transform:translateY(0)}
+.vela-hero-bottom h2{font-family:'Mona Sans',system-ui,-apple-system,sans-serif;font-size:40px;line-height:1.05;font-weight:700;letter-spacing:-1px;color:#0f172a;margin:0;text-shadow:0 2px 18px rgba(255,255,255,.75)}
+.vela-hero-right{max-width:255px}
+.vela-hero-right p{font-size:12px;line-height:1.45;color:#0f172a;margin:0 0 11px;font-weight:500;text-shadow:0 1px 12px rgba(255,255,255,.85)}
+.vela-pill-black{display:inline-flex;align-items:center;justify-content:center;background:#111827;color:#ffffff;font-size:11.5px;font-weight:600;padding:9px 18px;border-radius:999px}
+
+/* 2. Fan Favorites Pastel Grid */
+.vela-favorites{padding:30px 26px 28px;background:#ffffff;opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.vela-favorites.visible{opacity:1;transform:translateY(0)}
+.vela-fav-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.vela-fav-header h3{font-family:'Mona Sans',system-ui,-apple-system,sans-serif;font-size:28px;line-height:1.12;font-weight:700;letter-spacing:-.6px;margin:0;color:#0f172a}
+.vela-pill-outline{border:1px solid #e2e8f0;background:#fff;color:#0f172a;font-size:11px;font-weight:600;padding:7px 14px;border-radius:999px}
+
+.vela-cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vela-card{border-radius:16px;padding:18px 18px 0;display:flex;flex-direction:column;overflow:hidden;min-height:285px}
+.vela-card.peach{background:#f6e8dc}
+.vela-card.sage{background:#e5eedc}
+.vela-card-copy h4{font-size:17px;font-weight:700;margin:0 0 6px;color:#0f172a}
+.vela-card-copy p{font-size:11.2px;line-height:1.45;color:#334155;margin:0 0 12px}
+.vela-card-btn{display:inline-block;background:#ffffff;color:#0f172a;font-size:10.5px;font-weight:600;padding:6px 13px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.vela-card-media{margin-top:auto;display:flex;justify-content:center;padding-top:10px}
+.vela-card-media img{width:76%;max-width:190px;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:12px 12px 0 0}
+
+/* 3. Our Story Section */
+.vela-story{padding:30px 26px 34px;background:#e6f4ff;display:grid;grid-template-columns:.92fr 1.08fr;gap:24px;align-items:center}
+.vela-story-photo{border-radius:16px;overflow:hidden;aspect-ratio:4/3.6;box-shadow:0 10px 24px rgba(14,116,144,.14)}
+.vela-story-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.vela-story-eyebrow{display:block;font-size:10px;letter-spacing:1.3px;font-weight:700;color:#0284c7;margin-bottom:8px}
+.vela-story-copy h3{font-family:'Mona Sans',system-ui,-apple-system,sans-serif;font-size:26px;line-height:1.12;font-weight:700;letter-spacing:-.5px;margin:0 0 10px;color:#0f172a}
+.vela-story-copy p{font-size:11.8px;line-height:1.5;color:#334155;margin:0 0 16px}
+.vela-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 0 16px;border-top:1px solid rgba(2,132,199,.22)}
+.vela-stats strong{display:block;font-size:18px;font-weight:700;color:#0f172a}
+.vela-stats span{display:block;font-size:10px;color:#475569;margin-top:2px}
+
+/* Floating Language / Live Badge & Subtle Play/Pause */
+.lang-toast{position:absolute;bottom:14px;inset-inline-start:16px;background:rgba(15,23,42,.92);color:#fff;padding:7px 14px;border-radius:999px;font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 8px 22px rgba(0,0,0,.22);z-index:5;backdrop-filter:blur(8px)}
+.toast-dot{width:8px;height:8px;border-radius:50%;background:#25d366;box-shadow:0 0 8px #25d366}
+
+.floating-play-chip{position:absolute;bottom:14px;inset-inline-end:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(15,23,42,.68);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .2s ease;z-index:6;backdrop-filter:blur(6px)}
+.creation-film.studio-stage:hover .floating-play-chip,.creation-film.studio-stage.is-paused .floating-play-chip{opacity:1}
+
+@media(min-width:1600px){
+  .natural-creation{padding-top:5.1725vw}
+  h1{font-size:3.3333vw;width:33.177vw}
+  .section-copy{width:29.08vw;padding-right:2.62vw}
+  .creation-film.studio-stage{margin-top:2.604vw}
+}
+@media(max-width:1024px){
+  .studio-body{grid-template-columns:39% 61%}
+  .vela-nav-links{display:none}
+  .vela-hero-bottom h2{font-size:30px}
+}
+@media(max-width:850px){
+  .natural-creation{padding:48px 5% 36px}
+  .section-intro{display:block}
+  h1{font-size:38px;width:min(100%,480px)}
+  .section-copy{width:min(100%,440px);padding:24px 0 0}
+  .creation-film.studio-stage{margin-top:28px;aspect-ratio:auto;min-height:auto}
+  .studio-body{grid-template-columns:1fr}
+  .wa-panel{height:400px;border-right:0;border-bottom:1px solid rgba(0,0,0,.08)}
+  .preview-panel{height:520px}
+  .vela-hero{height:360px}
+  .vela-hero-bottom{flex-direction:column;align-items:flex-start}
+  .vela-cards-grid{grid-template-columns:1fr}
+  .vela-story{grid-template-columns:1fr}
+  .glow-left{top:450px}
+  .glow-right{top:400px}
+}
+
+}
