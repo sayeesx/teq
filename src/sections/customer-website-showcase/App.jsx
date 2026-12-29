@@ -35,18 +35,34 @@ export default function App(){
  const [unit,setUnit]=useState(()=>window.innerWidth/1440);
  const [progress,setProgress]=useState(0.5);
  useEffect(()=>{
-  const update=()=>{
+  let rafId = 0;
+  const onResize=()=>{
     const el=section.current;
     if(!el)return;
-    const width=el.clientWidth;
-    setUnit(width/1440);
+    setUnit(el.clientWidth/1440);
+  };
+  const update=()=>{
+    rafId = 0;
+    const el=section.current;
+    if(!el)return;
     const rect=el.getBoundingClientRect();
+    if(rect.bottom < -100 || rect.top > window.innerHeight + 100) return;
     const total=el.offsetHeight+window.innerHeight;
     const scrolled=window.innerHeight-rect.top;
     setProgress(Math.max(0,Math.min(1,scrolled/Math.max(1,total))));
   };
-  update();window.addEventListener('resize',update);window.addEventListener('scroll',update,{passive:true});
-  return()=>{window.removeEventListener('resize',update);window.removeEventListener('scroll',update)};
+  const onScroll=()=>{
+    if(!rafId) rafId = requestAnimationFrame(update);
+  };
+  onResize();
+  update();
+  window.addEventListener('resize',onResize,{passive:true});
+  window.addEventListener('scroll',onScroll,{passive:true});
+  return()=>{
+    if(rafId) cancelAnimationFrame(rafId);
+    window.removeEventListener('resize',onResize);
+    window.removeEventListener('scroll',onScroll);
+  };
  },[]);
  return <main><section ref={section} className="showcase" aria-labelledby="showcase-title" style={{'--unit':unit}}>
    <div className="gallery">{customers.map(c=><Customer key={c.name} customer={c} progress={progress} unit={unit}/>)}</div>

@@ -63,8 +63,14 @@ function TeqrixLogo(){
 }
 function AlphaVideo({paused,onToggle,onTime}){const video=useRef(),canvas=useRef();useEffect(()=>{const v=video.current,c=canvas.current,gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:false});if(!gl)return;const shader=(type,src)=>{let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 uv;void main(){uv=(a+1.0)/2.0;gl_Position=vec4(a,0.,1.);}'));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 uv;uniform sampler2D tex;void main(){vec2 q=vec2(uv.x,clamp(1.-uv.y,.00082,.99918));vec3 rgb=texture2D(tex,vec2(q.x,q.y*.5)).rgb;float alpha=texture2D(tex,vec2(q.x,.5+q.y*.5)).r;if(alpha<.025||q.y<.008)alpha=0.;gl_FragColor=vec4(rgb,alpha);}'));gl.linkProgram(p);gl.useProgram(p);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);let id;const draw=()=>{if(v.readyState>=2){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);onTime(v.currentTime)}id=requestAnimationFrame(draw)};draw();v.play().catch(()=>{});return()=>cancelAnimationFrame(id)},[]);useEffect(()=>{if(paused)video.current.pause();else video.current.play().catch(()=>{})},[paused]);return <button className={'hero-media '+(paused?'paused':'')} onClick={onToggle} aria-label={paused?'Play product showcase':'Pause product showcase'} aria-pressed={!paused}><video ref={video} src="https://assets.21st.dev/42nd/studio/71464ef91b4689a70c35361790dfd58570907aa8e691ac4680c332d420416c15/assets/hero.mp4" crossOrigin="anonymous" muted playsInline loop preload="auto"/><canvas ref={canvas} width="2020" height="614"/><span className="play-state">{paused?'▶':'Ⅱ'}</span></button>}
 export default function App(){
-  const [menu,setMenu]=useState(null),[paused,setPaused]=useState(false),[time,setTime]=useState(0);
-  const header=useRef();
+  const [menu, setMenu] = useState(null);
+  const [phase, setPhase] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const header = useRef();
+  const handleTime = (t) => {
+    const next = t < 2.45 ? 0 : t < 4.9 ? 1 : 2;
+    setPhase((prev) => (prev === next ? prev : next));
+  };
   useEffect(()=>{
     const key=e=>{if(e.key==='Escape')setMenu(null)};
     const click=e=>{if(!header.current?.contains(e.target))setMenu(null)};
@@ -108,7 +114,7 @@ export default function App(){
       </div>}
     </header>
     <main id="top" className={paused?'is-paused':''}>
-      <div className="glow" style={{'--glowA':time<2.45?'#8ccee9':time<4.9?'#ffe8ab':'#b4ecd3','--glowB':time<2.45?'#a7f0ff':time<4.9?'#ffe1ff':'#c2f3b3'}}><div className="glow-blur"><div className="orbit">{[0,1,2,3,4,5,6].map(i=><div key={i} className={"orb orb-"+i}/>)}</div></div></div>
+      <div className="glow" style={{'--glowA':phase===0?'#8ccee9':phase===1?'#ffe8ab':'#b4ecd3','--glowB':phase===0?'#a7f0ff':phase===1?'#ffe1ff':'#c2f3b3'}}><div className="glow-blur"><div className="orbit">{[0,1,2,3,4,5,6].map(i=><div key={i} className={"orb orb-"+i}/>)}</div></div></div>
       <div className="hero-copy">
         <h1>Websites, apps &amp; software <br/>built without the wait.</h1>
         <h2>Custom web platforms and iOS &amp; Android apps—shipped fast by a team you can actually text.</h2>
@@ -121,7 +127,7 @@ export default function App(){
         </div>
         <p>Registered in India. Serving clients globally across 12+ countries.</p>
       </div>
-      <AlphaVideo paused={paused} onToggle={()=>setPaused(!paused)} onTime={setTime}/>
+      <AlphaVideo paused={paused} onToggle={()=>setPaused(!paused)} onTime={handleTime}/>
       <div className="numbers">
         <div><b>12+</b><span>Countries served globally</span></div>
         <div><b>3</b><span>Offices across South India</span></div>

@@ -5,7 +5,29 @@ const prompts=[['Build an iOS & Android app',63,134,190],['Launch a custom web p
 export default function App(){
  const section=useRef(null),eyes=useRef(null),bubbleRefs=useRef([]);const [paused,setPaused]=useState(false);const [scale,setScale]=useState(1);
  useEffect(()=>{const resize=()=>setScale(section.current.clientWidth/1440);resize();window.addEventListener('resize',resize);return()=>window.removeEventListener('resize',resize)},[]);
- useEffect(()=>{let frame;const start=performance.now();const loop=now=>{const t=((now-start)%50000)/50000;prompts.forEach((p,i)=>{const width=p[3],span=1440+width;let x=((p[1]+width-t*span)%span+span)%span-width;if(bubbleRefs.current[i])bubbleRefs.current[i].style.transform=`translateX(${x}px)`});frame=requestAnimationFrame(loop)};frame=requestAnimationFrame(loop);return()=>cancelAnimationFrame(frame)},[]);
+ useEffect(()=>{
+   const el=section.current;
+   if(!el)return;
+   let visible=true,frame=0;
+   const start=performance.now();
+   const loop=now=>{
+     if(!visible){frame=0;return;}
+     const t=((now-start)%50000)/50000;
+     prompts.forEach((p,i)=>{
+       const width=p[3],span=1440+width;
+       let x=((p[1]+width-t*span)%span+span)%span-width;
+       if(bubbleRefs.current[i])bubbleRefs.current[i].style.transform=`translateX(${x}px)`;
+     });
+     frame=requestAnimationFrame(loop);
+   };
+   const io=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(([entry])=>{
+     visible=entry.isIntersecting;
+     if(visible&&!frame)frame=requestAnimationFrame(loop);
+   },{threshold:0.02}):null;
+   if(io)io.observe(el);
+   frame=requestAnimationFrame(loop);
+   return()=>{if(frame)cancelAnimationFrame(frame);if(io)io.disconnect();};
+ },[]);
  useEffect(()=>{const move=e=>{if(!eyes.current)return;eyes.current.style.transform=`translate(${(e.clientX/innerWidth*2-1)*12}px, ${(e.clientY/innerHeight*2-1)*12}px)`};window.addEventListener('pointermove',move);return()=>window.removeEventListener('pointermove',move)},[]);
  return <main><section ref={section} className="aria-section" aria-label="Meet Teqrix" style={{height:862.5*scale}}><div className="scene" style={{transform:`scale(${scale})`}}>
  <div className="prompts" aria-hidden="true">{prompts.map((p,i)=><div ref={el=>bubbleRefs.current[i]=el} className="prompt" key={p[0]} style={{top:p[2],transform:`translateX(${p[1]}px)`}}><span>{p[0]}</span></div>)}</div>

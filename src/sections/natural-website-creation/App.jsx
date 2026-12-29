@@ -103,22 +103,38 @@ function CheckDouble({ read = true }) {
 function WhatsAppBuilderStage() {
   const [elapsed, setElapsed] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const [inView, setInView] = useState(true);
+  const stageRef = useRef(null);
   const chatRef = useRef(null);
   const previewScrollRef = useRef(null);
 
   useEffect(() => {
-    if (!playing) return;
-    let rafId;
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!playing || !inView) return;
     let last = performance.now();
-    const tick = (now) => {
-      const dt = now - last;
+    // 100ms tick cuts React re-renders by 6x while keeping typing fluid
+    const id = setInterval(() => {
+      if (document.hidden) {
+        last = performance.now();
+        return;
+      }
+      const now = performance.now();
+      const dt = Math.min(250, now - last);
       last = now;
       setElapsed((prev) => (prev + dt) % LOOP_MS);
-      rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [playing]);
+    }, 100);
+    return () => clearInterval(id);
+  }, [playing, inView]);
 
   // Message milestones (natural unhurried conversation)
   const msg1Sent = elapsed >= 2800;
@@ -220,6 +236,7 @@ function WhatsAppBuilderStage() {
 
   return (
     <div
+      ref={stageRef}
       className={'creation-film studio-stage' + (playing ? '' : ' is-paused')}
       role="region"
       aria-label="Interactive demo: chatting on WhatsApp with Teqrix to build and localize a live website in seconds"

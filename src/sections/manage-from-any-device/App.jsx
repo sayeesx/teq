@@ -15,7 +15,19 @@ function MediaCard({type, active, title, children}) {
 export default function App(){
   const section=useRef(null);
   const [phoneActive,setPhoneActive]=useState(false);
-  useEffect(()=>{const onScroll=()=>{const y=section.current.getBoundingClientRect().top;setPhoneActive(y < -140);};onScroll();window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll);},[]);
+  useEffect(()=>{
+    let rafId=0;
+    const update=()=>{
+      rafId=0;
+      if(!section.current)return;
+      const y=section.current.getBoundingClientRect().top;
+      setPhoneActive(prev=>{const next=y<-140;return prev===next?prev:next;});
+    };
+    const onScroll=()=>{if(!rafId)rafId=requestAnimationFrame(update);};
+    update();
+    window.addEventListener('scroll',onScroll,{passive:true});
+    return()=>{if(rafId)cancelAnimationFrame(rafId);window.removeEventListener('scroll',onScroll);};
+  },[]);
   return <main><section ref={section} id="manage-section" className={phoneActive?'phone-active':''}>
     <header className="intro"><h2>iOS, Android &amp; Web,<br/>built to work as one</h2><div className="summary"><p>From native mobile apps to powerful web dashboards, we craft seamless software experiences across every device.</p><a className="cta" href="mailto:hello@teqrix.com?subject=Mobile%20App%20Development%20Inquiry"><span>Start a Project</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M7.755 8H6.09l3.44-3.36H.155V3.488H9.53L6.09.128h1.664l4.096 3.936L7.755 8Z"/></svg></a></div></header>
     <div className="scroll-stage"><div className="cards">
