@@ -159,6 +159,11 @@ p{margin:0;font-size:16px;line-height:20.8px;font-weight:400}
 .floating-play-chip{position:absolute;bottom:14px;inset-inline-end:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(15,23,42,.68);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .2s ease;z-index:6;backdrop-filter:blur(6px)}
 .creation-film.studio-stage:hover .floating-play-chip,.creation-film.studio-stage.is-paused .floating-play-chip{opacity:1}
 
+/* Updating Orb Overlay whenever a chat message is sent */
+.preview-updating-overlay{position:absolute;inset:0;z-index:7;background:rgba(255,255,255,.68);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;animation:natural-website-creation-pop .24s ease both}
+.updating-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 28px;border-radius:20px;background:rgba(255,255,255,.92);border:1px solid rgba(24,24,27,.08)}
+.updating-card span{font-size:13px;font-weight:500;color:#18181b}
+
 @media(min-width:1600px){
   .natural-creation{padding-top:5.1725vw}
   h1{font-size:3.3333vw;width:33.177vw}
@@ -178,11 +183,18 @@ p{margin:0;font-size:16px;line-height:20.8px;font-weight:400}
   .creation-film.studio-stage{margin-top:28px;aspect-ratio:auto;min-height:auto;filter:none}
   .studio-body{grid-template-columns:1fr;gap:22px}
   .wa-phone-slot{height:auto}
-  .phone-frame{width:100%;max-width:296px;height:auto;max-height:none;aspect-ratio:9/19.2;margin:0 auto}
+  .phone-frame{width:100%;max-width:290px;height:auto;max-height:none;aspect-ratio:9/17.6;margin:0 auto}
   .wa-panel{height:auto;border-right:0;border-bottom:0}
-  .preview-panel{height:520px}
-  .vela-hero{height:360px}
-  .vela-hero-bottom{flex-direction:column;align-items:flex-start}
+  .preview-panel{height:480px}
+  .vela-hero{height:320px;padding:14px 18px 18px}
+  .vela-brand{font-size:17px}
+  .vela-pill-white,.vela-pill-black{font-size:10px;padding:6px 12px}
+  .vela-hero-bottom{flex-direction:column;align-items:flex-start;gap:8px}
+  .vela-hero-bottom h2{font-size:24px;line-height:1.08}
+  .vela-hero-right{max-width:230px}
+  .vela-hero-right p{font-size:11px;line-height:1.38;margin:0 0 8px}
+  .vela-fav-header h3{font-size:21px}
+  .vela-story-copy h3{font-size:20px}
   .vela-cards-grid{grid-template-columns:1fr}
   .vela-story{grid-template-columns:1fr}
   .glow-left{top:450px}

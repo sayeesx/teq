@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import { ThinkingOrb } from 'thinking-orbs'
 import HeaderNavigationWebsite from "./sections/header-navigation-website/App.jsx"
 import "./sections/header-navigation-website/style.css"
 import NaturalWebsiteCreation from "./sections/natural-website-creation/App.jsx"
@@ -27,9 +29,51 @@ import "./sections/website-builder-faqs/style.css"
 import Footer from "./sections/footer/App.jsx"
 import "./sections/footer/style.css"
 
+function PageLoader({ ready }) {
+  return (
+    <div className={`site-loader${ready ? ' is-hidden' : ''}`} role="status" aria-live="polite" aria-hidden={ready}>
+      <ThinkingOrb state="solving" size={64} theme="light" color="#18181b" />
+      <span className="site-loader-label">Loading Teqrix...</span>
+    </div>
+  )
+}
+
 export default function App() {
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    const finish = () => {
+      if (!cancelled) setReady(true)
+    }
+
+    const fontsPromise = document.fonts?.ready ?? Promise.resolve()
+    const imgs = Array.from(document.querySelectorAll('img'))
+    const imgPromises = imgs.map((img) => {
+      if (img.complete) return Promise.resolve()
+      return new Promise((resolve) => {
+        img.addEventListener('load', resolve, { once: true })
+        img.addEventListener('error', resolve, { once: true })
+      })
+    })
+
+    // Safety cap so slow third-party assets never block the page
+    const timeout = setTimeout(finish, 3200)
+
+    Promise.all([fontsPromise, ...imgPromises]).then(() => {
+      clearTimeout(timeout)
+      requestAnimationFrame(finish)
+    })
+
+    return () => {
+      cancelled = true
+      clearTimeout(timeout)
+    }
+  }, [])
+
   return (
     <>
+      <PageLoader ready={ready} />
       <div className="header-navigation-website-root"><HeaderNavigationWebsite /></div>
       <div className="natural-website-creation-root"><NaturalWebsiteCreation /></div>
       <div className="business-solutions-root"><BusinessSolutions /></div>

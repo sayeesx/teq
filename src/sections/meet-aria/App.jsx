@@ -8,7 +8,7 @@ export default function App(){
  useEffect(()=>{let frame;const start=performance.now();const loop=now=>{const t=((now-start)%50000)/50000;prompts.forEach((p,i)=>{const width=p[3],span=1440+width;let x=((p[1]+width-t*span)%span+span)%span-width;if(bubbleRefs.current[i])bubbleRefs.current[i].style.transform=`translateX(${x}px)`});frame=requestAnimationFrame(loop)};frame=requestAnimationFrame(loop);return()=>cancelAnimationFrame(frame)},[]);
  useEffect(()=>{const move=e=>{if(!eyes.current)return;eyes.current.style.transform=`translate(${(e.clientX/innerWidth*2-1)*12}px, ${(e.clientY/innerHeight*2-1)*12}px)`};window.addEventListener('pointermove',move);return()=>window.removeEventListener('pointermove',move)},[]);
  return <main><section ref={section} className="aria-section" aria-label="Meet Teqrix" style={{height:862.5*scale}}><div className="scene" style={{transform:`scale(${scale})`}}>
- <div className="prompts" aria-hidden="true">{prompts.map((p,i)=><div ref={el=>bubbleRefs.current[i]=el} className="prompt" key={p[0]} style={{top:p[2],width:p[3],transform:`translateX(${p[1]}px)`}}><span>{p[0]}</span></div>)}</div>
+ <div className="prompts" aria-hidden="true">{prompts.map((p,i)=><div ref={el=>bubbleRefs.current[i]=el} className="prompt" key={p[0]} style={{top:p[2],transform:`translateX(${p[1]}px)`}}><span>{p[0]}</span></div>)}</div>
  <div className="green-haze"/><div className="white-haze"/>
  <div className="face" aria-hidden="true"><div className="eyes" ref={eyes}><i/><i/></div></div>
  <h1>Meet Teqrix, your<br/><button aria-label="Toggle Animation" aria-pressed={paused} onClick={()=>setPaused(p=>!p)} className={'word-window '+(paused?'paused':'')}><span className="word-slider">{words.map((w,i)=><span key={i}>{w}</span>)}</span></button></h1>

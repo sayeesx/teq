@@ -219,6 +219,13 @@ function WhatsAppBuilderStage() {
   }
 
   const isBotTyping = botTyping1 || botTyping2 || botTyping3 || botTyping4;
+  const updateLabel = botTyping2
+    ? 'Adding story section...'
+    : botTyping3
+      ? 'Switching to Arabic...'
+      : botTyping4
+        ? 'Publishing live...'
+        : 'Updating site...';
   const copy = isArabic ? COPY.ar : COPY.en;
 
   return (
@@ -499,7 +506,17 @@ function WhatsAppBuilderStage() {
               </div>
             )}
 
-            {/* Floating Language / Published Status Pill */}
+            {/* Show ThinkingOrb overlay each time a chat is sent until the site update is ready */}
+            {showSite && isBotTyping && (
+              <div className="preview-updating-overlay" aria-live="polite">
+                <div className="updating-card">
+                  <ThinkingOrb state="solving" size={64} theme="light" color="#18181b" paused={!playing} />
+                  <span>{updateLabel}</span>
+                </div>
+              </div>
+            )}
+
+            {/* Floating Language / Live Status Pill */}
             {isArabic && (
               <div className="lang-toast pop-in">
                 <span className="toast-dot" />
