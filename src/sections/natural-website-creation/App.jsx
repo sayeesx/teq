@@ -39,9 +39,9 @@ const CHAT_AR = {
   m4: "ممتاز، يلا انشره",
   r4: "صار مباشر الآن على vela.teqrix.app",
   today: "اليوم",
-  online: "متصل الآن",
-  typing: "يكتب الآن...",
-  placeholder: "اكتب رسالتك لتكريكس...",
+  online: "online",
+  typing: "typing...",
+  placeholder: "اكتب رسالتك...",
   readyBadge: "جاهز لاستقبال رسالتك",
   buildingBadge: "جاري بناء موقع فيلا...",
   upd2: "جاري إضافة قسم قصتنا...",
@@ -306,7 +306,7 @@ function WhatsAppBuilderStage() {
           <div className="wa-phone-slot">
             <div className="phone-frame">
               <div className="phone-screen">
-                <div className="phone-statusbar" aria-hidden="true">
+                <div className="phone-statusbar" dir="ltr" aria-hidden="true">
                   <span className="phone-time">10:41</span>
                   <div className="phone-island" />
                   <div className="phone-sys-icons">
@@ -315,14 +315,14 @@ function WhatsAppBuilderStage() {
                   </div>
                 </div>
                 <aside className="wa-panel" aria-label="WhatsApp conversation with Teqrix">
-            <div className="wa-header">
+            <div className="wa-header" dir="ltr">
               <div className="wa-avatar">
                 <img src="/teqrix-icon.jpg" alt="Teqrix" />
                 <i className="wa-online-dot" />
               </div>
               <div className="wa-contact">
                 <div className="wa-name">
-                  {siteIsAr ? 'تكريكس' : 'Teqrix'}
+                  Teqrix
                   <svg className="wa-verified" viewBox="0 0 18 18" width="14" height="14" aria-hidden="true">
                     <circle cx="9" cy="9" r="9" fill="#25D366" />
                     <path d="M7.6 12.2L4.8 9.4l1.1-1.1 1.7 1.7 4.5-4.5 1.1 1.1-5.6 5.6z" fill="#fff" />

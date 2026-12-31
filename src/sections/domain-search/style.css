@@ -9,7 +9,7 @@
 .domain-section>*{position:relative;z-index:1}
 h2{width:50.7292vw;margin:0 .5px 0 0;text-align:center;letter-spacing:-.0666667vw;font:400 3.33333vw/1.1 'Mona Sans',system-ui,-apple-system,sans-serif}
 .domain-search{position:relative;width:54.4271vw;margin:0 0 0 .5px;height:4.47917vw}
-.domain-search input{width:100%;height:100%;border:1px solid transparent;border-radius:999px;background:#fff;padding:3px 13.5vw 3px 52px;font:400 22px/1.6 'Mona Sans',system-ui,-apple-system,sans-serif;color:#000;outline:none;box-shadow:0 30px 250px 20px #859aff66,0 16px 50px #8b8eee29}
+.domain-search input{width:100%;height:100%;border:1px solid transparent;border-radius:999px;background:#fff;padding:3px 13.5vw 3px 34px;font:400 17px/1.5 'Mona Sans',system-ui,-apple-system,sans-serif;color:#000;outline:none;box-shadow:0 30px 250px 20px #859aff66,0 16px 50px #8b8eee29}
 .domain-search input::placeholder{color:#484848;opacity:1}
 .domain-search input:hover{background:rgba(255,255,255,.9)}
 .domain-search input:focus{border-color:#3f4ace;background:#fff}

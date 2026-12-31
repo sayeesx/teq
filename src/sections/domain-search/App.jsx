@@ -30,7 +30,7 @@ export default function App() {
             ref={input}
             type="text"
             aria-label={isAr ? 'اكتب فكرة موقعك أو تطبيقك' : 'Tell us what you want to build'}
-            placeholder={isAr ? 'اكتب فكرة موقعك، متجرك أو تطبيقك هنا...' : 'Tell us about your website, mobile app, or software idea'}
+            placeholder={isAr ? 'اكتب فكرة موقعك أو تطبيقك...' : 'Describe your website or app idea...'}
             value={idea}
             onChange={event => setIdea(event.target.value)}
             maxLength={120}

@@ -96,18 +96,105 @@ html.lang-ar input {
 }
 
 /* 1. Header & Hero RTL */
-html.lang-ar .header-navigation-website-root nav .selected:after {
-  left: auto;
-  right: 13px;
+html.lang-ar .header-navigation-website-root header {
+  gap: 18px;
+  font-size: 14.5px;
 }
-html.lang-ar .header-navigation-website-root .numbers > div + div:before {
-  left: auto;
-  right: 0;
+html.lang-ar .header-navigation-website-root nav > button,
+html.lang-ar .header-navigation-website-root nav > a {
+  padding: 0 10px;
+}
+html.lang-ar .header-navigation-website-root .account {
+  gap: 12px;
+}
+html.lang-ar .header-navigation-website-root .start {
+  padding: 9px 22px;
+  font-size: 14.5px;
+}
+html.lang-ar .header-navigation-website-root h1 {
+  font-size: 66px;
+  line-height: 1.24;
+}
+html.lang-ar .header-navigation-website-root h2 {
+  font-size: 17px;
+  line-height: 1.5;
+}
+html.lang-ar .header-navigation-website-root .cta,
+html.lang-ar .header-navigation-website-root .cta-whatsapp {
+  font-size: 17px;
 }
 @media (max-width: 1100px) {
   html.lang-ar .header-navigation-website-root .account {
     margin-left: 0;
     margin-right: auto;
+  }
+  html.lang-ar .header-navigation-website-root h1 {
+    font-size: clamp(32px, 6.2vw, 52px);
+    line-height: 1.22;
+  }
+}
+@media (max-width: 600px) {
+  html.lang-ar .header-navigation-website-root h1 {
+    font-size: clamp(28px, 8vw, 36px);
+    line-height: 1.24;
+  }
+  html.lang-ar .header-navigation-website-root .cta,
+  html.lang-ar .header-navigation-website-root .cta-whatsapp {
+    font-size: 14px;
+  }
+}
+html.lang-ar .header-navigation-website-root nav .selected:after {
+  left: auto;
+  right: 10px;
+}
+html.lang-ar .header-navigation-website-root .numbers > div + div:before {
+  left: auto;
+  right: 0;
+}
+
+/* Balance Cairo Arabic display heading sizes so they match English proportions */
+html.lang-ar .natural-website-creation-root h1,
+html.lang-ar .daily-business-operations-root h2,
+html.lang-ar .analytics-and-business-root h2,
+html.lang-ar .marketing-and-repeat-visits-root h2,
+html.lang-ar .manage-from-any-device-root h2,
+html.lang-ar .website-builder-faqs-root h2 {
+  font-size: 40px;
+  line-height: 1.24;
+}
+@media (max-width: 850px) {
+  html.lang-ar .natural-website-creation-root h1,
+  html.lang-ar .daily-business-operations-root h2,
+  html.lang-ar .analytics-and-business-root h2,
+  html.lang-ar .marketing-and-repeat-visits-root h2,
+  html.lang-ar .manage-from-any-device-root h2,
+  html.lang-ar .website-builder-faqs-root h2 {
+    font-size: 32px;
+    line-height: 1.24;
+  }
+}
+html.lang-ar .business-solutions-root .solution-title,
+html.lang-ar .website-foundations-root .foundation-row h3 {
+  font-size: 42px;
+  line-height: 1.25;
+}
+@media (max-width: 767px) {
+  html.lang-ar .business-solutions-root .solution-title,
+  html.lang-ar .website-foundations-root .foundation-row h3 {
+    font-size: 28px;
+  }
+}
+html.lang-ar .meet-aria-root h1 {
+  font-size: 58px;
+  line-height: 1.22;
+}
+html.lang-ar .final-get-started-invitation-root h2 {
+  font-size: 5.4vw;
+  line-height: 1.18;
+}
+@media (max-width: 767px) {
+  html.lang-ar .final-get-started-invitation-root h2 {
+    font-size: 36px;
   }
 }
 

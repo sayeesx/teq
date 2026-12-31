@@ -12,7 +12,7 @@ main{width:100%}
 .aria-section::before,.aria-section::after{content:'';position:absolute;left:0;right:0;pointer-events:none;z-index:2}
 .aria-section::before{top:0;height:20%;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.72) 38%,rgba(255,255,255,0) 100%)}
 .aria-section::after{bottom:0;height:30%;background:linear-gradient(0deg,#dcf0ff 0%,rgba(220,240,255,.78) 40%,rgba(220,240,255,0) 100%)}
-.scene{position:absolute;width:1440px;height:862.5px;transform-origin:top left;background:linear-gradient(180deg,#fff 0%,#efffe5 20%,#e6ffcb 50%,#dcf0ff 80%,#dcf0ff 100%)}
+.scene{position:absolute;left:0;top:0;width:1440px;height:862.5px;transform-origin:top left;background:linear-gradient(180deg,#fff 0%,#efffe5 20%,#e6ffcb 50%,#dcf0ff 80%,#dcf0ff 100%)}
 .prompts{position:absolute;inset:0}
 .prompt{position:absolute;left:0;width:auto;height:38px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.92);box-shadow:0 10px 26px rgba(15,23,42,.08);white-space:nowrap;font:500 12.5px/1 'Mona Sans',system-ui,-apple-system,sans-serif}
 .prompt span{color:#1e293b;display:block;line-height:1}

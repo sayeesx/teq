@@ -12,24 +12,24 @@ button,a{-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit;text-decoration:none}
 button{border:0;background:none}
-header{height:72px;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;padding:0 20px;gap:28px;position:sticky;top:0;background:white;z-index:20;font-size:16px}
+header{height:72px;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;padding:0 20px;gap:16px;position:sticky;top:0;background:white;z-index:20;font-size:15px}
 .logo{display:flex;flex-shrink:0}
-nav{display:flex;align-items:center;height:100%;flex:1}
-nav>button,nav>a{padding:0 13px;height:100%;display:flex;align-items:center;white-space:nowrap;position:relative}
-nav>button{gap:13px}
+nav{display:flex;align-items:center;height:100%;flex:1;min-width:0}
+nav>button,nav>a{padding:0 10px;height:100%;display:flex;align-items:center;white-space:nowrap;position:relative}
+nav>button{gap:8px}
 nav i{width:8px;height:8px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);margin:0 3px 4px 0}
 nav .selected{font-weight:700}
 nav .selected i{transform:rotate(225deg);margin-top:7px}
 nav .selected:after{content:'';position:absolute;bottom:0;left:13px;width:63px;height:4px;background:black}
 nav a:hover,nav button:hover{color:#116dff}
-.divider{height:20px;border-left:1px solid #c2c4ce;margin:0 12px}
-.account{display:flex;align-items:center;gap:16px;white-space:nowrap}
+.divider{height:20px;border-left:1px solid #c2c4ce;margin:0 8px}
+.account{display:flex;align-items:center;gap:12px;white-space:nowrap;flex-shrink:0}
 .account .divider{margin:0}
 .globe{padding:0;display:flex}
-.lang-switch{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid #d4d4d8;background:#fff;font-size:14px;font-weight:500;color:#111;transition:background .2s,border-color .2s}
+.lang-switch{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid #d4d4d8;background:#fff;font-size:13.5px;font-weight:500;color:#111;transition:background .2s,border-color .2s}
 .lang-switch:hover{background:#f4f4f5;border-color:#a1a1aa;color:#000}
-.login{text-decoration:underline}
-.start{border-radius:30px;background:#166aea;color:white;padding:10px 30px;transition:background .2s}
+.login{text-decoration:underline;font-size:14.5px}
+.start{border-radius:30px;background:#166aea;color:white;padding:9px 22px;font-size:15px;transition:background .2s}
 .start:hover{background:#3984f6}
 .shade{position:fixed;inset:72px 0 0;background:#0008;z-index:-1}
 .mega{position:absolute;left:0;right:0;top:72px;background:white;display:grid;grid-template-columns:32.5% 32.5% 35%;box-shadow:0 2px 8px #0001}
