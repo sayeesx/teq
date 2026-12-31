@@ -1,10 +1,60 @@
 import { useEffect, useRef, useState } from 'react';
 import { ThinkingOrb } from 'thinking-orbs';
+import { useLanguage } from '../../i18n/LanguageContext.jsx';
 
-const MSG_1 = "need a site for my iced coffee brand, vela. blue sky vibe with cold drinks";
-const MSG_2 = "nice. can u add our story part under the drinks?";
-const MSG_3 = "also we sell in dubai, can u make it arabic?";
-const MSG_4 = "looks good, let's launch it";
+const CHAT_EN = {
+  m1: "need a site for my iced coffee brand, vela. blue sky vibe with cold drinks",
+  r1: "Got it. Putting the first draft together.",
+  m2: "nice. can u add our story part under the drinks?",
+  r2: "Added your story section below.",
+  m3: "also we sell in dubai, can u make it arabic?",
+  r3: "Done. Switched to Arabic, full RTL.",
+  m4: "looks good, let's launch it",
+  r4: "Live now at vela.teqrix.app",
+  today: "TODAY",
+  online: "online",
+  typing: "typing...",
+  placeholder: "Message Teqrix...",
+  readyBadge: "Ready for your message",
+  buildingBadge: "Building vela...",
+  upd2: "Adding story section...",
+  upd3: "Switching to Arabic...",
+  upd4: "Publishing live...",
+  updDefault: "Updating site...",
+  linkTitle: "vela — Cold Brew & Iced Lattes",
+  linkSub: "vela.teqrix.app · Live",
+  t1: "10:41 AM",
+  t2: "10:42 AM",
+  t3: "10:43 AM",
+  langActive: "RTL · العربية Active",
+};
+
+const CHAT_AR = {
+  m1: "السلام عليكم، أحتاج موقع لبراند قهوة باردة اسمه فيلا، ألوان سماوية وقائمة مشروبات",
+  r1: "أبشر، جالسين نجهز لك النسخة الأولى.",
+  m2: "جميل، تقدر تضيف قسم قصتنا تحت المشروبات؟",
+  r2: "تم، أضفنا قسم قصتنا تحت.",
+  m3: "عندنا عملاء أجانب بعد، تقدر تخليه إنجليزي؟",
+  r3: "أكيد، جهزنا النسخة الإنجليزية بالكامل.",
+  m4: "ممتاز، يلا انشره",
+  r4: "صار مباشر الآن على vela.teqrix.app",
+  today: "اليوم",
+  online: "متصل الآن",
+  typing: "يكتب الآن...",
+  placeholder: "اكتب رسالتك لتكريكس...",
+  readyBadge: "جاهز لاستقبال رسالتك",
+  buildingBadge: "جاري بناء موقع فيلا...",
+  upd2: "جاري إضافة قسم قصتنا...",
+  upd3: "جاري التبديل للإنجليزية...",
+  upd4: "جاري النشر...",
+  updDefault: "جاري تحديث الموقع...",
+  linkTitle: "فيلا — قهوة باردة ولاتيه مثلج",
+  linkSub: "vela.teqrix.app · مباشر",
+  t1: "10:41 ص",
+  t2: "10:42 ص",
+  t3: "10:43 ص",
+  langActive: "EN · English Active",
+};
 
 // Total natural conversation loop: 29.5s
 const LOOP_MS = 29500;
@@ -101,12 +151,18 @@ function CheckDouble({ read = true }) {
 }
 
 function WhatsAppBuilderStage() {
+  const { isAr: siteIsAr } = useLanguage();
+  const chat = siteIsAr ? CHAT_AR : CHAT_EN;
   const [elapsed, setElapsed] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [inView, setInView] = useState(true);
   const stageRef = useRef(null);
   const chatRef = useRef(null);
   const previewScrollRef = useRef(null);
+
+  useEffect(() => {
+    setElapsed(0);
+  }, [siteIsAr]);
 
   useEffect(() => {
     const el = stageRef.current;
@@ -158,7 +214,8 @@ function WhatsAppBuilderStage() {
   const showHeroCopy = elapsed >= 5500;
   const showFavorites = elapsed >= 6800;
   const showStory = elapsed >= 13950;
-  const isArabic = elapsed >= 21650;
+  const switchedLang = elapsed >= 21650;
+  const previewIsArabic = siteIsAr ? !switchedLang : switchedLang;
   const isPublished = elapsed >= 26150;
 
   // Auto-scroll WhatsApp chat cleanly as new bubbles appear
@@ -215,24 +272,24 @@ function WhatsAppBuilderStage() {
   // Live typing preview inside WhatsApp input
   let composerText = '';
   if (elapsed < 2800) {
-    composerText = MSG_1.slice(0, Math.floor(Math.min(1, elapsed / 2550) * MSG_1.length));
+    composerText = chat.m1.slice(0, Math.floor(Math.min(1, elapsed / 2550) * chat.m1.length));
   } else if (elapsed >= 10200 && elapsed < 12200) {
-    composerText = MSG_2.slice(0, Math.floor(Math.min(1, (elapsed - 10200) / 1800) * MSG_2.length));
+    composerText = chat.m2.slice(0, Math.floor(Math.min(1, (elapsed - 10200) / 1800) * chat.m2.length));
   } else if (elapsed >= 17700 && elapsed < 19800) {
-    composerText = MSG_3.slice(0, Math.floor(Math.min(1, (elapsed - 17700) / 1900) * MSG_3.length));
+    composerText = chat.m3.slice(0, Math.floor(Math.min(1, (elapsed - 17700) / 1900) * chat.m3.length));
   } else if (elapsed >= 23700 && elapsed < 24900) {
-    composerText = MSG_4.slice(0, Math.floor(Math.min(1, (elapsed - 23700) / 1050) * MSG_4.length));
+    composerText = chat.m4.slice(0, Math.floor(Math.min(1, (elapsed - 23700) / 1050) * chat.m4.length));
   }
 
   const isBotTyping = botTyping1 || botTyping2 || botTyping3 || botTyping4;
   const updateLabel = botTyping2
-    ? 'Adding story section...'
+    ? chat.upd2
     : botTyping3
-      ? 'Switching to Arabic...'
+      ? chat.upd3
       : botTyping4
-        ? 'Publishing live...'
-        : 'Updating site...';
-  const copy = isArabic ? COPY.ar : COPY.en;
+        ? chat.upd4
+        : chat.updDefault;
+  const copy = previewIsArabic ? COPY.ar : COPY.en;
 
   return (
     <div
@@ -265,14 +322,14 @@ function WhatsAppBuilderStage() {
               </div>
               <div className="wa-contact">
                 <div className="wa-name">
-                  Teqrix
+                  {siteIsAr ? 'تكريكس' : 'Teqrix'}
                   <svg className="wa-verified" viewBox="0 0 18 18" width="14" height="14" aria-hidden="true">
                     <circle cx="9" cy="9" r="9" fill="#25D366" />
                     <path d="M7.6 12.2L4.8 9.4l1.1-1.1 1.7 1.7 4.5-4.5 1.1 1.1-5.6 5.6z" fill="#fff" />
                   </svg>
                 </div>
                 <div className={'wa-status' + (isBotTyping ? ' is-typing' : '')}>
-                  {isBotTyping ? 'typing...' : 'online'}
+                  {isBotTyping ? chat.typing : chat.online}
                 </div>
               </div>
               <div className="wa-header-icons" aria-hidden="true">
@@ -285,13 +342,13 @@ function WhatsAppBuilderStage() {
               </div>
             </div>
 
-            <div className="wa-messages" ref={chatRef}>
-              <div className="wa-date-pill">TODAY</div>
+            <div className="wa-messages" ref={chatRef} dir={siteIsAr ? 'rtl' : 'ltr'}>
+              <div className="wa-date-pill">{chat.today}</div>
 
               {msg1Sent && (
                 <div className="wa-bubble outgoing">
-                  <p>{MSG_1}</p>
-                  <span className="wa-meta">10:41 AM <CheckDouble read={elapsed >= 3200} /></span>
+                  <p>{chat.m1}</p>
+                  <span className="wa-meta">{chat.t1} <CheckDouble read={elapsed >= 3200} /></span>
                 </div>
               )}
 
@@ -303,15 +360,15 @@ function WhatsAppBuilderStage() {
 
               {botReply1 && (
                 <div className="wa-bubble incoming">
-                  <p>Got it. Putting the first draft together.</p>
-                  <span className="wa-meta">10:41 AM</span>
+                  <p>{chat.r1}</p>
+                  <span className="wa-meta">{chat.t1}</span>
                 </div>
               )}
 
               {msg2Sent && (
                 <div className="wa-bubble outgoing">
-                  <p>{MSG_2}</p>
-                  <span className="wa-meta">10:42 AM <CheckDouble read={elapsed >= 12600} /></span>
+                  <p>{chat.m2}</p>
+                  <span className="wa-meta">{chat.t2} <CheckDouble read={elapsed >= 12600} /></span>
                 </div>
               )}
 
@@ -323,15 +380,15 @@ function WhatsAppBuilderStage() {
 
               {botReply2 && (
                 <div className="wa-bubble incoming">
-                  <p>Added your story section below.</p>
-                  <span className="wa-meta">10:42 AM</span>
+                  <p>{chat.r2}</p>
+                  <span className="wa-meta">{chat.t2}</span>
                 </div>
               )}
 
               {msg3Sent && (
                 <div className="wa-bubble outgoing">
-                  <p>{MSG_3}</p>
-                  <span className="wa-meta">10:42 AM <CheckDouble read={elapsed >= 20200} /></span>
+                  <p>{chat.m3}</p>
+                  <span className="wa-meta">{chat.t2} <CheckDouble read={elapsed >= 20200} /></span>
                 </div>
               )}
 
@@ -343,15 +400,15 @@ function WhatsAppBuilderStage() {
 
               {botReply3 && (
                 <div className="wa-bubble incoming">
-                  <p>Done. Switched to Arabic, full RTL.</p>
-                  <span className="wa-meta">10:43 AM</span>
+                  <p>{chat.r3}</p>
+                  <span className="wa-meta">{chat.t3}</span>
                 </div>
               )}
 
               {msg4Sent && (
                 <div className="wa-bubble outgoing">
-                  <p>{MSG_4}</p>
-                  <span className="wa-meta">10:43 AM <CheckDouble read={elapsed >= 25200} /></span>
+                  <p>{chat.m4}</p>
+                  <span className="wa-meta">{chat.t3} <CheckDouble read={elapsed >= 25200} /></span>
                 </div>
               )}
 
@@ -363,7 +420,7 @@ function WhatsAppBuilderStage() {
 
               {botReply4 && (
                 <div className="wa-bubble incoming">
-                  <p>Live now at vela.teqrix.app</p>
+                  <p>{chat.r4}</p>
                   <div className="wa-link-card">
                     <img
                       className="wa-link-thumb"
@@ -374,25 +431,25 @@ function WhatsAppBuilderStage() {
                       }}
                     />
                     <div>
-                      <strong>vela — Cold Brew &amp; Iced Lattes</strong>
-                      <span>vela.teqrix.app · Live</span>
+                      <strong>{chat.linkTitle}</strong>
+                      <span>{chat.linkSub}</span>
                     </div>
                   </div>
-                  <span className="wa-meta">10:43 AM</span>
+                  <span className="wa-meta">{chat.t3}</span>
                 </div>
               )}
             </div>
 
-            <div className="wa-composer">
+            <div className="wa-composer" dir={siteIsAr ? 'rtl' : 'ltr'}>
               <div className="wa-input-box">
                 <span className="wa-emoji" aria-hidden="true">☺</span>
                 <span className={'wa-input-text' + (composerText ? ' has-text' : '')}>
-                  {composerText || 'Message Teqrix...'}
+                  {composerText || chat.placeholder}
                   {composerText && <i className="wa-caret" />}
                 </span>
               </div>
               <div className={'wa-send-btn' + (composerText ? ' active' : '')} aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style={siteIsAr ? { transform: 'scaleX(-1)' } : undefined}>
                   <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
                 </svg>
               </div>
@@ -404,7 +461,7 @@ function WhatsAppBuilderStage() {
           </div>
 
           {/* RIGHT: Full-Bleed Hyper-Realistic Live Website Preview */}
-          <div className={'preview-panel' + (isArabic ? ' is-rtl' : '')} dir={isArabic ? 'rtl' : 'ltr'}>
+          <div className={'preview-panel' + (previewIsArabic ? ' is-rtl' : '')} dir={previewIsArabic ? 'rtl' : 'ltr'}>
             {!showSite ? (
               <div className="preview-empty">
                 <div className="empty-orb-wrap">
@@ -424,7 +481,7 @@ function WhatsAppBuilderStage() {
                     color="#18181b"
                     paused={!playing}
                   />
-                  <span>{msg1Sent ? 'Building vela...' : 'Ready for your message'}</span>
+                  <span>{msg1Sent ? chat.buildingBadge : chat.readyBadge}</span>
                 </div>
                 <div className="skeleton-lines"><span /><span /><span /></div>
               </div>
@@ -524,10 +581,10 @@ function WhatsAppBuilderStage() {
             )}
 
             {/* Floating Language / Live Status Pill */}
-            {isArabic && (
+            {switchedLang && (
               <div className="lang-toast pop-in">
                 <span className="toast-dot" />
-                {isPublished ? copy.toast : 'RTL · العربية Active'}
+                {isPublished ? copy.toast : chat.langActive}
               </div>
             )}
 
@@ -551,29 +608,45 @@ function WhatsAppBuilderStage() {
 }
 
 export default function App() {
+  const { isAr } = useLanguage();
   return (
     <main>
       <section className="natural-creation" aria-labelledby="creation-heading">
         <div className="yellow-glow glow-left" />
         <div className="yellow-glow glow-right" />
         <div className="section-intro">
-          <h1 id="creation-heading">Software creation, as natural as texting</h1>
+          <h1 id="creation-heading">
+            {isAr ? 'تطوير موقعك، ببساطة محادثة واتساب' : 'Software creation, as natural as texting'}
+          </h1>
           <div className="section-copy">
             <p>
-              Chat with Teqrix on WhatsApp and watch your{' '}
-              <a href="#business-solutions">custom website &amp; mobile app</a> come to life in seconds—in any language.
+              {isAr ? (
+                <>
+                  تواصل مع فريق تكريكس على واتساب وشوف{' '}
+                  <a href="#business-solutions">موقعك أو تطبيقك</a> يجهز قدامك — بالعربي والإنجليزي.
+                </>
+              ) : (
+                <>
+                  Chat with Teqrix on WhatsApp and watch your{' '}
+                  <a href="#business-solutions">custom website &amp; mobile app</a> come to life in seconds—in any language.
+                </>
+              )}
             </p>
             <a
               className="get-started whatsapp-cta"
-              href="https://wa.me/917356568111?text=Hey%20Teqrix%2C%20I%20want%20to%20build%20a%20website."
+              href={
+                isAr
+                  ? 'https://wa.me/917356568111?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%AA%D9%83%D8%B1%D9%8A%D9%83%D8%B3%D8%8C%20%D8%AD%D8%A7%D8%A8%20%D8%A3%D8%B3%D9%88%D9%8A%20%D9%85%D9%88%D9%82%D8%B9.'
+                  : 'https://wa.me/917356568111?text=Hey%20Teqrix%2C%20I%20want%20to%20build%20a%20website.'
+              }
               target="_blank"
               rel="noreferrer"
-              aria-label="Chat on WhatsApp with Teqrix"
+              aria-label={isAr ? 'تواصل عبر واتساب' : 'Chat on WhatsApp with Teqrix'}
             >
               <svg className="wa-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                 <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.91-9.89 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z" />
               </svg>
-              <span>Chat on WhatsApp</span>
+              <span>{isAr ? 'تواصل عبر واتساب' : 'Chat on WhatsApp'}</span>
             </a>
           </div>
         </div>

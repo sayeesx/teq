@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ThinkingOrb } from 'thinking-orbs'
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext.jsx'
 import HeaderNavigationWebsite from "./sections/header-navigation-website/App.jsx"
 import "./sections/header-navigation-website/style.css"
 import NaturalWebsiteCreation from "./sections/natural-website-creation/App.jsx"
@@ -30,15 +31,16 @@ import Footer from "./sections/footer/App.jsx"
 import "./sections/footer/style.css"
 
 function PageLoader({ ready }) {
+  const { isAr } = useLanguage()
   return (
     <div className={`site-loader${ready ? ' is-hidden' : ''}`} role="status" aria-live="polite" aria-hidden={ready}>
       <ThinkingOrb state="solving" size={64} theme="light" color="#18181b" />
-      <span className="site-loader-label">Loading Teqrix...</span>
+      <span className="site-loader-label">{isAr ? 'جاري التحميل...' : 'Loading Teqrix...'}</span>
     </div>
   )
 }
 
-export default function App() {
+function AppContent() {
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -57,7 +59,6 @@ export default function App() {
       })
     })
 
-    // Safety cap so slow third-party assets never block the page
     const timeout = setTimeout(finish, 3200)
 
     Promise.all([fontsPromise, ...imgPromises]).then(() => {
@@ -89,5 +90,13 @@ export default function App() {
       <div className="website-builder-faqs-root"><WebsiteBuilderFaqs /></div>
       <div className="footer-root"><Footer /></div>
     </>
+  )
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   )
 }

@@ -26,6 +26,8 @@ nav a:hover,nav button:hover{color:#116dff}
 .account{display:flex;align-items:center;gap:16px;white-space:nowrap}
 .account .divider{margin:0}
 .globe{padding:0;display:flex}
+.lang-switch{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid #d4d4d8;background:#fff;font-size:14px;font-weight:500;color:#111;transition:background .2s,border-color .2s}
+.lang-switch:hover{background:#f4f4f5;border-color:#a1a1aa;color:#000}
 .login{text-decoration:underline}
 .start{border-radius:30px;background:#166aea;color:white;padding:10px 30px;transition:background .2s}
 .start:hover{background:#3984f6}
@@ -97,6 +99,8 @@ h2{font-size:18px;font-weight:400;line-height:23.4px;margin:18.2px 0 18.3px}
   header{height:64px;padding:0 16px}
   .logo img{height:24px !important}
   .globe,.login,.account .divider{display:none}
+  .lang-switch{padding:5px 10px;font-size:12.5px;gap:4px}
+  .lang-switch svg{width:15px;height:15px}
   .start{padding:8px 15px;font-size:13px}
   main{padding-bottom:28px}
   .hero-copy{padding:36px 20px 0}

@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import './style.css';
+import { useLanguage } from '../../i18n/LanguageContext.jsx';
 
 const customers = [
  {name:'Kangaroo',url:'mailto:hello@teqrix.com?subject=Portfolio%20Inquiry',video:'https://assets.21st.dev/42nd/studio/5c91edd3d007e61eca525a0d045f93481932340977af1151c15c8afe0c679137/assets/kangaroo.mp4',poster:'https://assets.21st.dev/42nd/studio/5c91edd3d007e61eca525a0d045f93481932340977af1151c15c8afe0c679137/assets/kangaroo.jpg',x:-57.6,y:272.4,w:360.75,h:362.25,min:.15,start:25,end:57,round:true},
@@ -31,6 +32,7 @@ function Customer({customer:c, progress, unit}) {
  </article>
 }
 export default function App(){
+ const { isAr } = useLanguage();
  const section=useRef(null);
  const [unit,setUnit]=useState(()=>window.innerWidth/1440);
  const [progress,setProgress]=useState(0.5);
@@ -64,12 +66,12 @@ export default function App(){
     window.removeEventListener('scroll',onScroll);
   };
  },[]);
- return <main><section ref={section} className="showcase" aria-labelledby="showcase-title" style={{'--unit':unit}}>
+ return <main><section ref={section} className="showcase" dir="ltr" aria-labelledby="showcase-title" style={{'--unit':unit}}>
    <div className="gallery">{customers.map(c=><Customer key={c.name} customer={c} progress={progress} unit={unit}/>)}</div>
-   <div className="intro">
-    <h1 id="showcase-title">You’re in good company</h1>
-    <p>Serving clients globally across 12+ countries.</p>
-    <a className="explore" href="mailto:hello@teqrix.com?subject=Start%20a%20Project%20with%20Teqrix"><span>Start Your Project</span><svg aria-hidden="true" viewBox="0 0 12 8"><path d="M7.755 8H6.09l3.44-3.36H.155V3.488H9.53L6.09.128h1.664l4.096 3.936L7.755 8Z"/></svg></a>
+   <div className="intro" dir={isAr ? 'rtl' : 'ltr'}>
+    <h1 id="showcase-title">{isAr ? 'شغلك في أيدٍ أمينة' : 'You’re in good company'}</h1>
+    <p>{isAr ? 'نخدم شركات ومتاجر في الخليج وأكثر من 12 دولة.' : 'Serving clients globally across 12+ countries.'}</p>
+    <a className="explore" href="https://wa.me/917356568111" target="_blank" rel="noreferrer"><span>{isAr ? 'ابدأ مشروعك' : 'Start Your Project'}</span><svg aria-hidden="true" viewBox="0 0 12 8"><path d="M7.755 8H6.09l3.44-3.36H.155V3.488H9.53L6.09.128h1.664l4.096 3.936L7.755 8Z"/></svg></a>
    </div>
  </section></main>
 }
